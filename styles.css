@@ -462,6 +462,34 @@ h3 { font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-heig
 
 @media (max-width: 900px) { .programa { grid-template-columns: 1fr; } }
 
+/* ---------------- Horarios (2 salas) ---------------- */
+.horarios { margin-top: clamp(64px, 9vw, 110px); scroll-margin-top: 76px; }
+.salas { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.sala { padding: 24px 24px 18px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); clip-path: var(--cut); }
+.sala__titulo { font-style: italic; font-size: 1.5rem; color: var(--cyan); margin-bottom: 10px; text-shadow: 0 0 16px rgba(34, 211, 255, .45); }
+.sala + .sala .sala__titulo { color: var(--magenta); text-shadow: 0 0 16px rgba(196, 75, 255, .45); }
+.turnos { list-style: none; margin: 0; padding: 0; }
+.turnos li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+.turnos li:first-child { border-top: 0; }
+.turnos time { font-family: var(--mono); font-weight: 500; font-size: .95rem; color: var(--yellow); padding-top: 1px; }
+.turnos b { display: block; font-size: 1.05rem; line-height: 1.35; }
+.turnos span { display: block; color: var(--muted); font-size: .88rem; }
+.turnos__pausa time, .turnos__pausa b { color: var(--muted); font-weight: 500; }
+.turnos__pausa b { font-style: italic; }
+.cierre { list-style: none; margin: 22px 0 0; padding: 16px 22px; display: flex; flex-wrap: wrap; gap: 10px 36px; background: rgba(255, 216, 35, .07); box-shadow: inset 0 0 0 1px rgba(255, 216, 35, .3); }
+.cierre li { display: flex; gap: 12px; align-items: baseline; }
+.cierre time { font-family: var(--mono); font-weight: 500; color: var(--yellow); }
+.cierre span { font-weight: 600; }
+.horarios__nota { margin-top: 16px; }
+@media (max-width: 760px) {
+  .salas { grid-template-columns: 1fr; }
+  .sala { padding: 20px 18px 12px; }
+  .cierre { flex-direction: column; padding: 14px 18px; }
+  .cierre li { display: grid; grid-template-columns: 128px 1fr; gap: 10px; }
+  .cierre time { font-size: .9rem; }
+}
+.cierre time { white-space: nowrap; }
+
 /* ---------------- Evaluación ---------------- */
 .rubrica { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
 .crit { padding: 26px 26px 24px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); clip-path: var(--cut); }

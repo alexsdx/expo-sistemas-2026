@@ -18,7 +18,7 @@ const CONTACTO = "alejandro.ep@cdmadero.tecnm.mx";
 // Fechas (hora del centro de México, UTC-6).
 const CIERRE_REGISTRO = new Date("2026-12-05T00:00:00-06:00"); // fin del viernes 4 de diciembre
 const INICIO_EVENTO = new Date("2026-12-08T09:00:00-06:00");
-const FIN_EVENTO = new Date("2026-12-08T15:00:00-06:00");
+const FIN_EVENTO = new Date("2026-12-08T13:30:00-06:00");
 
 /* ------------------------------------------------------------ */
 
@@ -88,7 +88,7 @@ function pintarRegistro() {
     $$('#empieza, [data-empieza], a[href="#empieza"]').forEach((el) => { el.hidden = true; });
     titulo.textContent = "El registro ya cerró";
     detalle.innerHTML = "El registro de proyectos cerró el <strong>viernes 4 de diciembre de 2026</strong>. ¡Te esperamos el martes 8 de diciembre para conocer los proyectos!";
-    nota.textContent = "La lista de stands y turnos se publica en este sitio.";
+    nota.textContent = "Los proyectos, las salas y los horarios de presentación ya están publicados en la sección Horarios.";
   } else if (!hayEnlace) {
     nota.textContent = "Estamos preparando el formulario. Vuelve pronto a esta página.";
   }
