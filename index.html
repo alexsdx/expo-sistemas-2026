@@ -4,17 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Expo Sistemas 2026 · Feria de Innovación y Proyectos Tecnológicos</title>
-  <meta name="description" content="Expo Sistemas 2026: feria de innovación y proyectos tecnológicos de Ingeniería en Sistemas Computacionales del Instituto Tecnológico de Ciudad Madero. Martes 8 de diciembre de 2026, de 9:00 a 13:30 h. Consulta los proyectos, las salas y los horarios de presentación, y las bases y registra tu proyecto; si aún no tienes uno, todavía estás a tiempo.">
-  <meta name="theme-color" content="#050a24">
+  <meta name="description" content="Así se vivió la Expo Sistemas 2026, feria de innovación y proyectos tecnológicos de Ingeniería en Sistemas Computacionales del Instituto Tecnológico de Ciudad Madero, el 8 de diciembre de 2026: ganadores, galería de fotos y los 16 proyectos participantes.">
+  <meta name="theme-color" content="#040820">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Expo Sistemas 2026">
-  <meta property="og:description" content="De la idea al código, del código a la innovación. Martes 8 de diciembre de 2026, Unidad Académica de Sistemas, Campus II. Registra tu proyecto.">
+  <meta property="og:title" content="Expo Sistemas 2026 · Así se vivió">
+  <meta property="og:description" content="16 proyectos, 2 salas y 3 premios. Conoce a los ganadores y mira la galería de la Expo Sistemas 2026 del Instituto Tecnológico de Ciudad Madero.">
   <meta property="og:url" content="https://alexsdx.github.io/expo-sistemas-2026/">
+  <meta property="og:image" content="https://alexsdx.github.io/expo-sistemas-2026/img/og-expo-sistemas-2026.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:locale" content="es_MX">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800;1,900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700;1,800;1,900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/fotos/inauguracion-01.webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.remove("no-js");</script>
 </head>
@@ -32,14 +37,12 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="nav__links" id="navLinks" aria-label="Secciones">
-        <a href="#categorias">Categorías</a>
-        <a href="#bases">Bases</a>
-        <a href="#programa">Programa</a>
-        <a href="#horarios">Horarios</a>
-        <a href="#evaluacion">Evaluación</a>
-        <a href="#fechas">Fechas</a>
-        <a href="#preguntas">Preguntas</a>
-        <a class="nav__cta" href="#premios">Ganadores</a>
+        <a href="#resumen">Resumen</a>
+        <a href="#ganadores">Ganadores</a>
+        <a href="#momentos">Momentos</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#convocatoria">Convocatoria</a>
+        <a class="nav__cta" href="#galeria">Galería</a>
       </nav>
     </div>
   </header>
@@ -47,318 +50,298 @@
   <main id="contenido">
 
     <!-- ============ PORTADA ============ -->
-    <section class="hero" id="inicio">
-      <div class="hero__grid" aria-hidden="true"></div>
-      <div class="hero__glow hero__glow--a" aria-hidden="true"></div>
-      <div class="hero__glow hero__glow--b" aria-hidden="true"></div>
+    <section class="hero" id="inicio" aria-label="Portada">
+      <div class="hero__slides" aria-hidden="true">
+        <img class="is-on" src="img/fotos/inauguracion-01.webp" alt="" fetchpriority="high" decoding="async" data-cap="Corte de listón inaugural">
+        <img src="img/fotos/stands-12.webp" alt="" loading="lazy" decoding="async" data-cap="Los stands, vistos desde el segundo piso">
+        <img src="img/fotos/inauguracion-02.webp" alt="" loading="lazy" decoding="async" data-cap="Inauguración">
+        <img src="img/fotos/presentaciones-02.webp" alt="" loading="lazy" decoding="async" data-cap="Presentaciones ante el jurado">
+        <img src="img/fotos/premiacion-08.webp" alt="" loading="lazy" decoding="async" data-cap="Foto grupal de la premiación">
+      </div>
+      <div class="hero__veil" aria-hidden="true"></div>
+      <div class="hero__scan" aria-hidden="true"></div>
 
-      <div class="hero__inner">
+      <div class="hero__inner wrap">
         <div class="logos load" style="--d:0">
           <img src="img/logo-tecnm.webp" alt="Tecnológico Nacional de México" width="544" height="240">
           <span aria-hidden="true"></span>
           <img src="img/logo-itcm.webp" alt="Instituto Tecnológico de Ciudad Madero" width="307" height="320">
         </div>
 
-        <p class="hero__inst load" style="--d:0">
-          <span>Instituto Tecnológico de Ciudad Madero</span>
-          <span>Departamento de Sistemas y Computación</span>
-          <span class="hero__carrera">Ingeniería en Sistemas Computacionales</span>
-        </p>
+        <p class="estado load" style="--d:1"><i aria-hidden="true"></i>Edición concluida · Martes 8 de diciembre de 2026</p>
 
-        <div class="logo load" style="--d:1">
-          <div class="logo__orbit" aria-hidden="true"></div>
-          <h1 class="logo__text">
-            <span class="logo__l1">Expo</span>
-            <span class="logo__l2">Sistemas</span>
-            <span class="logo__l3">2026</span>
-          </h1>
-        </div>
+        <h1 class="titulo load" style="--d:2">
+          <span class="titulo__a">Expo</span>
+          <span class="titulo__b">Sistemas <em>2026</em></span>
+        </h1>
 
-        <p class="hero__tag load" style="--d:2">Feria de Innovación y Proyectos Tecnológicos</p>
-
-        <p class="hero__lema load" style="--d:3">«De la idea al código,<br>del código a la <em>innovación</em>»</p>
-
-        <ul class="datos load" style="--d:4">
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>
-            <div><small>Fecha</small><strong>Martes 8 de diciembre de 2026</strong></div>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <div><small>Hora</small><strong>9:00 a 13:30 h</strong></div>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.900 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>
-            <div><small>Lugar</small><strong>Unidad Académica de Sistemas, Campus II</strong></div>
-          </li>
-        </ul>
+        <p class="hero__tag load" style="--d:3">Feria de Innovación y Proyectos Tecnológicos</p>
+        <p class="hero__lema load" style="--d:4">«De la idea al código, del código a la <em>innovación</em>»</p>
 
         <div class="hero__cta load" style="--d:5">
-          <a class="btn btn--primary" href="#premios">
-            <span>Conoce a los ganadores</span>
+          <a class="btn btn--primary" href="#galeria">
+            <span>Ver la galería</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </a>
-          <a class="btn btn--ghost" href="#empieza">¿Aún sin proyecto?</a>
-        </div>
-
-        <div class="cuenta load" style="--d:6" id="cuenta" aria-live="off">
-          <p class="cuenta__titulo" id="cuentaTitulo">Faltan para la expo</p>
-          <div class="cuenta__nums">
-            <div><b id="cDias">--</b><span>días</span></div>
-            <div><b id="cHoras">--</b><span>horas</span></div>
-            <div><b id="cMin">--</b><span>min</span></div>
-            <div><b id="cSeg">--</b><span>seg</span></div>
-          </div>
+          <a class="btn btn--ghost" href="#ganadores">Conoce a los ganadores</a>
         </div>
       </div>
+
+      <div class="hero__pie wrap load" style="--d:6">
+        <p class="hero__inst">Ingeniería en Sistemas Computacionales · Instituto Tecnológico de Ciudad Madero</p>
+        <div class="hero__dots" role="group" aria-label="Fotos de la portada">
+          <button type="button" class="is-on" aria-label="Foto 1"></button>
+          <button type="button" aria-label="Foto 2"></button>
+          <button type="button" aria-label="Foto 3"></button>
+          <button type="button" aria-label="Foto 4"></button>
+          <button type="button" aria-label="Foto 5"></button>
+        </div>
+      </div>
+      <a class="hero__bajar" href="#resumen" aria-label="Bajar al resumen"><span></span></a>
     </section>
 
-    <!-- ============ INVITACIÓN ============ -->
-    <section class="sec sec--intro" id="acerca">
-      <div class="wrap intro">
-        <div class="intro__texto reveal">
-          <p class="eyebrow">// Convocatoria</p>
-          <h2>Muestra lo que sabes construir</h2>
-          <p class="lead">El Capítulo Estudiantil ACM y el Departamento de Sistemas y Computación invitan a todo el alumnado de Ingeniería en Sistemas Computacionales a presentar sus proyectos en la <strong>Expo Sistemas 2026</strong>: una jornada para mostrar tu trabajo, presentarlo ante un jurado y competir por premios.</p>
-          <p>Si este semestre hiciste un proyecto para una materia, ya tienes casi todo lo que necesitas. Si tienes un proyecto propio, también es bienvenido. <span data-empieza>Y si todavía no tienes nada, <a class="enlace" href="#empieza">aún estás a tiempo de construir un prototipo</a>.</span></p>
+    <!-- ============ CINTA DE PROYECTOS ============ -->
+    <div class="cinta" aria-label="Los 16 proyectos">
+      <div class="cinta__pista">
+        <ul>
+          <li>Prototipo Grúa STS</li><li>Socio Digital</li><li>Nera</li><li>ModuLab</li><li>PiraCalc</li><li>QuincenaClara</li><li>SafeRoute</li><li>G.E.N.E.S.I.S.</li><li>Gaolda IDE</li><li>GachaList</li><li>Croquis 3D</li><li>Primo Técnico</li><li>S.I.R.A.H.</li><li>LógiVenn Lab</li><li>Mi Pequeño Agente</li><li>Rompetuercas</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li>Prototipo Grúa STS</li><li>Socio Digital</li><li>Nera</li><li>ModuLab</li><li>PiraCalc</li><li>QuincenaClara</li><li>SafeRoute</li><li>G.E.N.E.S.I.S.</li><li>Gaolda IDE</li><li>GachaList</li><li>Croquis 3D</li><li>Primo Técnico</li><li>S.I.R.A.H.</li><li>LógiVenn Lab</li><li>Mi Pequeño Agente</li><li>Rompetuercas</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ RESUMEN ============ -->
+    <section class="sec" id="resumen">
+      <div class="wrap resumen">
+        <div class="resumen__texto reveal">
+          <p class="eyebrow">// Así se vivió</p>
+          <h2>Un día entero de prototipos <span class="acento">funcionando</span></h2>
+          <p class="lead">El martes 8 de diciembre de 2026, la Unidad Académica de Sistemas del Campus II se llenó de proyectos. Dieciséis equipos de Ingeniería en Sistemas Computacionales los mostraron funcionando en sus stands, los presentaron ante el jurado en dos salas y compitieron por tres premios.</p>
+          <p>Hubo robots, videojuegos, simuladores, agentes de inteligencia artificial y herramientas para escuelas, negocios y la comunidad. Todos tenían algo en común: resolver un problema real.</p>
         </div>
-        <aside class="manifiesto reveal">
-          <p class="manifiesto__k">Lo que buscamos</p>
-          <p class="manifiesto__t">Resolver <span>problemas</span>.</p>
-          <p>Eres libre de usar <strong>inteligencia artificial</strong> y la tecnología que quieras. Lo que cuenta es a quién ayudas y que tu solución funcione. Solo te pedimos decir en el registro qué herramientas usaste.</p>
-        </aside>
+        <figure class="resumen__foto reveal">
+          <button type="button" class="foto-btn" data-foto="inauguracion-06" aria-label="Ampliar foto: Foto grupal con equipos, autoridades y docentes">
+            <img src="img/fotos/inauguracion-06.webp" width="720" height="480" alt="Foto grupal con equipos, autoridades y docentes" loading="lazy" decoding="async">
+          </button>
+          <figcaption>Foto grupal de la inauguración</figcaption>
+        </figure>
       </div>
 
       <div class="wrap cifras reveal">
-        <div><b>6</b><span>categorías</span></div>
-        <div><b>1–3</b><span>integrantes por equipo</span></div>
-        <div><b>15</b><span>minutos para presentar</span></div>
-        <div><b>$0</b><span>costo de participación</span></div>
+        <div><b data-cuenta="16">16</b><span>proyectos</span></div>
+        <div><b data-cuenta="29">29</b><span>estudiantes</span></div>
+        <div><b data-cuenta="6">6</b><span>categorías</span></div>
+        <div><b data-cuenta="2">2</b><span>salas en paralelo</span></div>
+        <div><b data-cuenta="6">6</b><span>jueces</span></div>
+        <div><b data-cuenta="3">3</b><span>premios</span></div>
       </div>
     </section>
 
-    <!-- ============ CATEGORÍAS ============ -->
-    <section class="sec" id="categorias">
+    <!-- ============ GANADORES ============ -->
+    <section class="sec sec--ganadores" id="ganadores">
       <div class="wrap">
-        <header class="sec__head reveal">
-          <p class="eyebrow">// 01 · Categorías</p>
-          <h2>¿En cuál compite tu proyecto?</h2>
-          <p>Elige la categoría que mejor describa lo principal de tu proyecto. Pueden participar estudiantes de cualquier semestre en cualquiera de ellas.</p>
+        <header class="sec__head sec__head--centro reveal">
+          <p class="eyebrow">// Ganadores</p>
+          <h2>Ganadores de la Expo Sistemas 2026</h2>
+          <p>El jurado entregó los tres premios en la clausura del martes 8 de diciembre. ¡Felicidades a los ganadores y gracias a los 16 equipos que presentaron sus proyectos!</p>
         </header>
 
-        <div class="cats">
-          <article class="cat reveal">
-            <div class="hex"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="22" rx="2"/><path d="M4 38h40M21 17l-5 4 5 4m6-8 5 4-5 4"/></svg></div>
-            <h3>Desarrollo de software</h3>
-            <p>Aplicaciones web, móviles o de escritorio, videojuegos y sistemas para escuelas, negocios u organizaciones.</p>
+        <div class="podio">
+          <article class="trofeo reveal">
+            <div class="trofeo__num" aria-hidden="true">01</div>
+            <svg class="trofeo__ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="16" r="5"/><circle cx="33" cy="18" r="4"/><path d="M6 38c0-7 5-11 11-11s11 4 11 11M30 27c6-.5 12 3 12 10"/></svg>
+            <p class="trofeo__premio">Impacto social</p>
+            <p class="trofeo__desc">El proyecto que más puede contribuir a la sociedad.</p>
+            <h3 class="trofeo__proy">SafeRoute</h3>
+            <p class="trofeo__cat">Desarrollo de software</p>
+            <p class="trofeo__equipo">Aylin Herrera Martínez, Gerson Guerrero Hinojosa y Dan Eliezer Rosales Salvador</p>
           </article>
-          <article class="cat reveal">
-            <div class="hex"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8v32M24 12c-3-5-12-3-11 4-5 1-6 8-2 11-2 5 3 10 8 8 1 3 5 3 5 0M24 12c3-5 12-3 11 4 5 1 6 8 2 11 2 5-3 10-8 8-1 3-5 3-5 0"/><path d="M17 20h4m6 8h4m-14 2h3m7-12h3"/></svg></div>
-            <h3>Inteligencia artificial</h3>
-            <p>Agentes y asistentes, modelos de clasificación o predicción, visión por computadora y procesamiento de lenguaje.</p>
+          <article class="trofeo reveal">
+            <div class="trofeo__num" aria-hidden="true">02</div>
+            <svg class="trofeo__ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 31c-4-3-6.500-7-6.500-11.500a12.500 12.500 0 0 1 25 0C36.500 24 34.500 28 30 31v4H18zM19 40h10M24 2v3M8 8l2 2m30-2-2 2"/></svg>
+            <p class="trofeo__premio">El más innovador</p>
+            <p class="trofeo__desc">La idea o la solución más original.</p>
+            <h3 class="trofeo__proy">Prototipo Grúa STS</h3>
+            <p class="trofeo__cat">Desarrollo de software</p>
+            <p class="trofeo__equipo">Jesús Enrique Castillo Ruiz</p>
           </article>
-          <article class="cat reveal">
-            <div class="hex"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="16" width="24" height="18" rx="4"/><circle cx="19" cy="24" r="2.500"/><circle cx="29" cy="24" r="2.500"/><path d="M24 16v-6m0 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 30h10M8 22v6m32-6v6M18 34v6h12v-6"/></svg></div>
-            <h3>Robótica e IoT</h3>
-            <p>Robots, sensores, sistemas embebidos, automatización y dispositivos conectados que interactúan con el mundo físico.</p>
-          </article>
-          <article class="cat reveal">
-            <div class="hex"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 9 12v11c0 9 6.500 15.500 15 19 8.500-3.500 15-10 15-19V12z"/><rect x="18" y="23" width="12" height="9" rx="1.500"/><path d="M20.500 23v-3a3.500 3.500 0 0 1 7 0v3"/></svg></div>
-            <h3>Redes y ciberseguridad</h3>
-            <p>Infraestructura y monitoreo de redes, herramientas de protección, criptografía y análisis de seguridad con fines defensivos.</p>
-          </article>
-          <article class="cat reveal">
-            <div class="hex"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="12" rx="13" ry="5"/><path d="M11 12v8c0 2.800 5.800 5 13 5s13-2.200 13-5v-8M11 20v8c0 2.800 5.800 5 13 5s13-2.200 13-5v-8M11 28v8c0 2.800 5.800 5 13 5s13-2.200 13-5v-8"/></svg></div>
-            <h3>Ciencia de datos</h3>
-            <p>Análisis y visualización de datos, tableros, modelos estadísticos y bases de datos que ayudan a tomar decisiones.</p>
-          </article>
-          <article class="cat reveal">
-            <div class="hex"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 31a11 11 0 1 1 14 0c-1.500 1.300-2 2.500-2 4H19c0-1.500-.5-2.700-2-4zM19 40h10M21 44h6"/><circle cx="24" cy="22" r="3.500"/><path d="M24 15v3.500m0 7V29m-7-7h3.500m7 0H31"/></svg></div>
-            <h3>Innovación tecnológica</h3>
-            <p>Propuestas que combinan varias áreas o no caben en las demás: ideas nuevas con base tecnológica y un prototipo que las respalde.</p>
+          <article class="trofeo reveal">
+            <div class="trofeo__num" aria-hidden="true">03</div>
+            <svg class="trofeo__ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="14" width="20" height="20" rx="3"/><path d="m19.500 24 3 3 6-6M19 8v6m5-6v6m5-6v6M19 34v6m5-6v6m5-6v6M8 19h6m-6 5h6m-6 5h6m20-10h6m-6 5h6m-6 5h6"/></svg>
+            <p class="trofeo__premio">Excelencia técnica</p>
+            <p class="trofeo__desc">El proyecto mejor construido: sólido, estable y bien resuelto.</p>
+            <h3 class="trofeo__proy">PiraCalc</h3>
+            <p class="trofeo__cat">Desarrollo de software</p>
+            <p class="trofeo__equipo">Jorge Emilio Hernández Silva</p>
           </article>
         </div>
-      </div>
-    </section>
 
-    <!-- ============ ¿SIN PROYECTO? ============ -->
-    <section class="sec sec--empieza" id="empieza">
-      <div class="wrap">
-        <header class="sec__head reveal">
-          <p class="eyebrow">// ¿Aún sin proyecto?</p>
-          <h2>Todavía estás a tiempo de construir uno</h2>
-          <p>Un prototipo no es un producto terminado: es la parte más importante de tu idea funcionando lo suficiente para mostrarla en vivo. Con un problema bien elegido, un equipo y la inteligencia artificial como copiloto, los días que quedan alcanzan.</p>
-        </header>
-
-        <div class="empieza">
-          <article class="panel panel--pasos reveal">
-            <h3>Tu plan para llegar al 8 de diciembre</h3>
-            <ol class="pasos">
-              <li><b>Hoy · Elige un problema.</b> Busca cerca de ti: tu casa, tu salón, la escuela, el negocio de un familiar. Piensa en una persona concreta a la que ayudarías. Si quieres, arma equipo (hasta 3).</li>
-              <li><b>Lo antes posible · Regístrate.</b> Tienes hasta el viernes 4 de diciembre, pero no necesitas tenerlo listo para registrarte: el formulario toma unos 3 minutos y basta con que tu prototipo funcione el 8 de diciembre.</li>
-              <li><b>Hasta el 4 de diciembre · Construye lo mínimo.</b> Elige la función que demuestra tu idea y hazla funcionar; lo demás puede esperar. Pruébala con alguien.</li>
-              <li><b>5 al 7 de diciembre · Ensaya.</b> Practica tus 15 minutos (5 de exposición, 5 de demostración y 5 de preguntas) y graba tu video de respaldo.</li>
-            </ol>
-            <a class="btn btn--primary btn--sm" href="#registro" data-registro>
-              <span data-registro-texto>Ir al registro</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-            </a>
-          </article>
-
-          <div class="ideas reveal">
-            <h3>Ideas para arrancar</h3>
-            <p>Tómalas tal cual o úsalas de inspiración. Todas caben en el tiempo que queda si empiezas por lo esencial.</p>
-            <ul>
-              <li><span>Desarrollo de software</span>Una app para que la cafetería reciba pedidos y avise cuando estén listos.</li>
-              <li><span>Inteligencia artificial</span>Un asistente que responda dudas sobre trámites escolares a partir del reglamento.</li>
-              <li><span>Robótica e IoT</span>Un sensor que mida el nivel del tinaco y mande un aviso al celular.</li>
-              <li><span>Redes y ciberseguridad</span>Un verificador que explique por qué una contraseña es débil y cómo mejorarla.</li>
-              <li><span>Ciencia de datos</span>Un tablero con datos abiertos de lluvia o calor en la zona conurbada.</li>
-              <li><span>Innovación tecnológica</span>Un mapa donde los vecinos reporten baches o lámparas fundidas en su colonia.</li>
-            </ul>
+        <div class="premiacion reveal">
+          <button type="button" class="foto-btn premiacion__foto" data-foto="premiacion-03" aria-label="Ampliar foto: Los trofeos de la Expo Sistemas 2026">
+            <img src="img/fotos/premiacion-03-sm.webp" srcset="img/fotos/premiacion-03-sm.webp 760w, img/fotos/premiacion-03.webp 1600w" sizes="(max-width: 900px) 100vw, 58vw" width="1600" height="900" alt="Los trofeos de la Expo Sistemas 2026" loading="lazy" decoding="async">
+          </button>
+          <div class="premiacion__texto">
+            <h3>¿Cómo se decidió cada premio?</h3>
+            <p>Cada premio tuvo su propio puntaje sobre 100: su criterio principal (Impacto social, Innovación o Calidad técnica, respectivamente) valió 50 puntos, el funcionamiento 20 y cada uno de los otros tres criterios 10. Para ganar, el prototipo debía funcionar por lo menos en su parte principal, y un proyecto solo podía ganar un premio.</p>
+            <p class="premiacion__constancia"><b>Constancia de participación</b> para todos los equipos que presentaron su proyecto.</p>
           </div>
         </div>
-
-        <div class="animos">
-          <article class="mini reveal">
-            <h3>No importa tu semestre</h3>
-            <p>Si vas empezando, un proyecto sencillo que funciona bien también compite. El jurado califica a quién ayudas y que funcione, no qué tan avanzado vas.</p>
-          </article>
-          <article class="mini reveal">
-            <h3>Empieza pequeño</h3>
-            <p>Una sola función que trabaja de principio a fin vale más que diez a medias. Si te sobra tiempo, agregas más.</p>
-          </article>
-          <article class="mini reveal">
-            <h3>Usa la IA, pero entiende tu proyecto</h3>
-            <p>Puede ayudarte a aprender y programar más rápido. Solo asegúrate de entender cómo funciona: el jurado te va a preguntar.</p>
-          </article>
-        </div>
       </div>
     </section>
 
-    <!-- ============ BASES ============ -->
-    <section class="sec sec--alt" id="bases">
+    <!-- ============ MOMENTOS ============ -->
+    <section class="sec" id="momentos">
       <div class="wrap">
         <header class="sec__head reveal">
-          <p class="eyebrow">// 02 · Bases</p>
-          <h2>Bases de la convocatoria</h2>
-          <p>Léelas completas antes de registrarte. Son pocas y son claras.</p>
+          <p class="eyebrow">// El día, en cuatro momentos</p>
+          <h2>Momentos de la Expo</h2>
         </header>
 
-        <div class="bases">
-          <article class="panel reveal">
-            <h3><span class="num">A</span>¿Quién puede participar?</h3>
-            <ul class="lista">
-              <li>Estudiantes de <strong>Ingeniería en Sistemas Computacionales</strong> del Instituto Tecnológico de Ciudad Madero, de cualquier semestre.</li>
-              <li>De forma <strong>individual o en equipos de hasta 3 personas</strong>.</li>
-              <li>Cada estudiante puede participar con <strong>un solo proyecto</strong>.</li>
-              <li>La participación <strong>no tiene costo</strong>.</li>
-            </ul>
-          </article>
+        <article class="momento reveal">
+          <div class="momento__texto">
+            <time>9:00</time>
+            <h3>Inauguración</h3>
+            <p>Con el corte de listón en la entrada de la Unidad Académica de Sistemas, autoridades, docentes y estudiantes abrieron la Expo Sistemas 2026. La mañana empezó con la foto grupal de todos los equipos.</p>
+          </div>
+          <div class="mosaico">
+            <button type="button" class="foto-btn mosaico__a" data-foto="inauguracion-03" aria-label="Ampliar foto: Corte de listón inaugural"><img src="img/fotos/inauguracion-03-sm.webp" srcset="img/fotos/inauguracion-03-sm.webp 760w, img/fotos/inauguracion-03.webp 1599w" sizes="(max-width: 900px) 100vw, 40vw" width="1599" height="1066" alt="Corte de listón inaugural" loading="lazy" decoding="async"></button>
+            <button type="button" class="foto-btn" data-foto="inauguracion-02" aria-label="Ampliar foto: Celebración al declarar inaugurada la Expo"><img src="img/fotos/inauguracion-02-sm.webp" srcset="img/fotos/inauguracion-02-sm.webp 760w, img/fotos/inauguracion-02.webp 1599w" sizes="(max-width: 900px) 50vw, 20vw" width="1599" height="1066" alt="Celebración al declarar inaugurada la Expo Sistemas 2026" loading="lazy" decoding="async"></button>
+            <button type="button" class="foto-btn" data-foto="inauguracion-04" aria-label="Ampliar foto: Mensaje de bienvenida"><img src="img/fotos/inauguracion-04-sm.webp" srcset="img/fotos/inauguracion-04-sm.webp 760w, img/fotos/inauguracion-04.webp 1599w" sizes="(max-width: 900px) 50vw, 20vw" width="1599" height="1066" alt="Mensaje de bienvenida en la inauguración" loading="lazy" decoding="async"></button>
+          </div>
+        </article>
 
-          <article class="panel reveal">
-            <h3><span class="num">B</span>¿Qué proyectos se aceptan?</h3>
-            <ul class="lista">
-              <li>Proyectos de software, o de hardware con software, <strong>hechos por quienes los presentan</strong>.</li>
-              <li>Proyectos de una materia de este semestre o proyectos propios desarrollados durante 2026.</li>
-              <li>Deben tener un <strong>prototipo que funcione</strong> y pueda mostrarse en vivo el día de la expo. No se aceptan proyectos que solo existan como idea o como diapositivas.</li>
-              <li>Deben inscribirse en una de las <a href="#categorias">seis categorías</a>.</li>
-            </ul>
-          </article>
+        <article class="momento momento--inv reveal">
+          <div class="momento__texto">
+            <time>9:30 – 13:00</time>
+            <h3>Recorrido y stands</h3>
+            <p>Las autoridades recorrieron los dieciséis stands, y durante toda la jornada los visitantes vieron los proyectos funcionando en vivo: robots, un generador eólico, videojuegos y herramientas de software.</p>
+          </div>
+          <div class="mosaico">
+            <button type="button" class="foto-btn mosaico__a" data-foto="stands-01" aria-label="Ampliar foto: Recorrido de las autoridades por los stands"><img src="img/fotos/stands-01-sm.webp" srcset="img/fotos/stands-01-sm.webp 760w, img/fotos/stands-01.webp 1599w" sizes="(max-width: 900px) 100vw, 40vw" width="1599" height="1066" alt="Recorrido de las autoridades por los stands" loading="lazy" decoding="async"></button>
+            <button type="button" class="foto-btn" data-foto="stands-03" aria-label="Ampliar foto: Demostración del generador eólico G.E.N.E.S.I.S."><img src="img/fotos/stands-03-sm.webp" srcset="img/fotos/stands-03-sm.webp 760w, img/fotos/stands-03.webp 1599w" sizes="(max-width: 900px) 50vw, 20vw" width="1599" height="1066" alt="Demostración del generador eólico G.E.N.E.S.I.S." loading="lazy" decoding="async"></button>
+            <button type="button" class="foto-btn" data-foto="stands-12" aria-label="Ampliar foto: Los stands vistos desde el segundo piso"><img src="img/fotos/stands-12-sm.webp" srcset="img/fotos/stands-12-sm.webp 760w, img/fotos/stands-12.webp 1600w" sizes="(max-width: 900px) 50vw, 20vw" width="1600" height="1200" alt="Los stands vistos desde el segundo piso" loading="lazy" decoding="async"></button>
+          </div>
+        </article>
 
-          <article class="panel reveal">
-            <h3><span class="num">C</span>Reglas</h3>
-            <ul class="lista">
-              <li>El proyecto debe ser trabajo propio. Se permite usar bibliotecas, servicios y herramientas de inteligencia artificial, siempre que se <strong>declare en el registro</strong> qué se usó y para qué.</li>
-              <li>Al menos una persona del equipo debe permanecer en el stand durante la expo, salvo durante su presentación en su sala.</li>
-              <li>Todos los integrantes del equipo deben asistir con <strong>vestimenta formal</strong> el día de la expo.</li>
-              <li>No se permite mostrar <strong>datos personales reales</strong> de terceros. Usa datos de prueba o anonimizados.</li>
-              <li>En el registro, el equipo indica si autoriza que las fotos y videos del evento en los que aparezca se publiquen en los medios de la carrera y del capítulo.</li>
-              <li>La decisión del jurado es inapelable.</li>
-              <li>La participación es independiente de la calificación de cualquier materia.</li>
-            </ul>
-          </article>
+        <article class="momento reveal">
+          <div class="momento__texto">
+            <time>10:00 – 12:34</time>
+            <h3>Presentaciones en dos salas</h3>
+            <p>Cada equipo tuvo quince minutos frente al jurado: cinco para explicar, cinco para demostrar el prototipo y cinco para responder preguntas. Las salas A y B trabajaron al mismo tiempo.</p>
+          </div>
+          <div class="mosaico">
+            <button type="button" class="foto-btn mosaico__a" data-foto="presentaciones-02" aria-label="Ampliar foto: Presentación de PiraCalc ante el jurado"><img src="img/fotos/presentaciones-02.webp" width="720" height="540" alt="Presentación de PiraCalc ante el jurado" loading="lazy" decoding="async"></button>
+            <button type="button" class="foto-btn" data-foto="presentaciones-03" aria-label="Ampliar foto: Presentación de GachaList"><img src="img/fotos/presentaciones-03.webp" width="720" height="540" alt="Presentación de GachaList ante el jurado" loading="lazy" decoding="async"></button>
+            <button type="button" class="foto-btn" data-foto="presentaciones-06" aria-label="Ampliar foto: Presentación de Rompetuercas"><img src="img/fotos/presentaciones-06-sm.webp" srcset="img/fotos/presentaciones-06-sm.webp 760w, img/fotos/presentaciones-06.webp 1600w" sizes="(max-width: 900px) 50vw, 20vw" width="1600" height="1200" alt="Presentación de Rompetuercas, robot de combate" loading="lazy" decoding="async"></button>
+          </div>
+        </article>
 
-          <article class="panel panel--pasos reveal">
-            <h3><span class="num">D</span>¿Cómo me registro?</h3>
-            <ol class="pasos">
-              <li><b>Llena el formulario</b> antes del <strong>viernes 4 de diciembre de 2026, 23:59 h</strong>.</li>
-              <li><b>Un solo registro por proyecto</b>, con los datos de todo el equipo.</li>
-              <li><b>Consulta la lista.</b> Los proyectos aceptados, con su número de stand, su sala y la hora de su presentación, están en <a class="enlace" href="#horarios">Horarios</a>.</li>
-            </ol>
-            <a class="btn btn--primary btn--sm" href="#registro" data-registro>
-              <span data-registro-texto>Ir al registro</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-            </a>
-          </article>
-        </div>
+        <article class="momento momento--inv reveal">
+          <div class="momento__texto">
+            <time>13:00</time>
+            <h3>Clausura y premiación</h3>
+            <p>Después de la deliberación, el jurado anunció a los ganadores de Impacto social, El más innovador y Excelencia técnica, y la Expo cerró con una foto de todos los asistentes.</p>
+          </div>
+          <div class="mosaico">
+            <button type="button" class="foto-btn mosaico__a" data-foto="premiacion-08" aria-label="Ampliar foto: Foto grupal al cierre de la premiación"><img src="img/fotos/premiacion-08-sm.webp" srcset="img/fotos/premiacion-08-sm.webp 760w, img/fotos/premiacion-08.webp 1280w" sizes="(max-width: 900px) 100vw, 40vw" width="1280" height="692" alt="Foto grupal al cierre de la premiación" loading="lazy" decoding="async"></button>
+            <button type="button" class="foto-btn" data-foto="premiacion-02" aria-label="Ampliar foto: Clausura y anuncio de los ganadores"><img src="img/fotos/premiacion-02.webp" width="720" height="540" alt="Clausura y anuncio de los ganadores" loading="lazy" decoding="async"></button>
+            <button type="button" class="foto-btn" data-foto="premiacion-04" aria-label="Ampliar foto: Entrega de premios"><img src="img/fotos/premiacion-04-sm.webp" srcset="img/fotos/premiacion-04-sm.webp 760w, img/fotos/premiacion-04.webp 1280w" sizes="(max-width: 900px) 50vw, 20vw" width="1280" height="960" alt="Entrega de premios" loading="lazy" decoding="async"></button>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- ============ PROGRAMA ============ -->
-    <section class="sec" id="programa">
-      <div class="wrap programa">
-        <div>
-          <header class="sec__head reveal">
-            <p class="eyebrow">// 03 · Programa</p>
-            <h2>Así será el día de la expo</h2>
-            <p>Martes 8 de diciembre de 2026 · Unidad Académica de Sistemas, Campus II</p>
-          </header>
-          <ol class="agenda">
-            <li class="reveal"><time>8:00 – 9:00</time><div><h3>Montaje</h3><p>Montaje de stands y prueba de tu laptop en el proyector.</p></div></li>
-            <li class="reveal"><time>9:00 – 10:00</time><div><h3>Inauguración</h3><p>Bienvenida, recorrido de las autoridades por los stands y foto grupal con todos los equipos.</p></div></li>
-            <li class="reveal"><time>10:00 – 12:34</time><div><h3>Presentaciones y stands</h3><p>Los equipos presentan al mismo tiempo en dos salas, A y B, en tres bloques con dos descansos. Consulta tu sala y tu hora en <a class="enlace" href="#horarios">Horarios</a>. Los stands siguen abiertos para visitantes.</p></div></li>
-            <li class="reveal"><time>12:36 – 13:00</time><div><h3>Deliberación del jurado</h3><p>El jurado de las dos salas se reúne para decidir los premios. Los stands siguen abiertos.</p></div></li>
-            <li class="reveal"><time>13:00</time><div><h3>Clausura y premiación</h3><p>Anuncio de los ganadores de Impacto social, El más innovador y Excelencia técnica.</p></div></li>
-          </ol>
-        </div>
+    <!-- ============ GALERÍA ============ -->
+    <section class="sec sec--alt" id="galeria">
+      <div class="wrap">
+        <header class="sec__head galeria__head reveal">
+          <div>
+            <p class="eyebrow">// Galería</p>
+            <h2>La Expo en fotos</h2>
+            <p>Toca cualquier foto para verla en grande. Puedes moverte con las flechas del teclado o deslizando el dedo.</p>
+          </div>
+          <div class="filtros" role="group" aria-label="Filtrar fotos">
+            <button type="button" class="is-on" data-filtro="todas" aria-pressed="true">Todas <span></span></button>
+            <button type="button" data-filtro="inauguracion" aria-pressed="false">Inauguración <span></span></button>
+            <button type="button" data-filtro="stands" aria-pressed="false">Stands <span></span></button>
+            <button type="button" data-filtro="presentaciones" aria-pressed="false">Presentaciones <span></span></button>
+            <button type="button" data-filtro="premiacion" aria-pressed="false">Premiación <span></span></button>
+          </div>
+        </header>
 
-        <div class="dia">
-          <article class="mini reveal">
-            <h3>Tu stand</h3>
-            <p>Cada proyecto tendrá una mesa con conexión eléctrica. Ahí muestras tu proyecto funcionando a visitantes, docentes y jurado. Lleva tu computadora y todo lo que tu demostración necesite.</p>
-          </article>
-          <article class="mini reveal">
-            <h3>Tu presentación</h3>
-            <p>Cada equipo presenta en su sala (A o B) ante el jurado de esa sala, en un turno de <strong>15 minutos</strong>: <strong>5</strong> de exposición, <strong>5</strong> de demostración del prototipo mientras lo explicas y <strong>5</strong> de preguntas del jurado.</p>
-          </article>
-          <article class="mini reveal">
-            <h3>Ven con vestimenta formal</h3>
-            <p>Todos los integrantes del equipo deben asistir con <strong>vestimenta formal</strong>. Vas a presentar tu proyecto ante el jurado, las autoridades y los visitantes, y saldrás en la foto grupal.</p>
-          </article>
-          <article class="mini reveal">
-            <h3>Los letreros de tiempo</h3>
-            <p>Desde la primera fila, una persona del capítulo te mostrará letreros: <strong>PROTOTIPO</strong> (pasa a la demostración), <strong>PREGUNTAS</strong>, <strong>1&nbsp;MINUTO</strong> y <strong>TIEMPO</strong>. Ensaya con ellos para no quedarte sin demostración.</p>
-          </article>
-          <article class="mini reveal">
-            <h3>Exhibición de robótica</h3>
-            <p>El club de robótica presentará sus proyectos afuera de la Unidad Académica de Sistemas. ¡Date una vuelta!</p>
-          </article>
-          <article class="mini mini--aviso reveal">
-            <h3>Prepara un plan B</h3>
-            <p>Graba un video corto de tu proyecto funcionando y tenlo a la mano. Si el internet o el equipo fallan durante tu turno, podrás mostrar el video.</p>
-          </article>
-        </div>
+        <ul class="galeria" id="galeriaLista">
+          <li class="galeria__item" data-cat="inauguracion"><button type="button" class="foto-btn" data-foto="inauguracion-01" data-grande="img/fotos/inauguracion-01.webp" aria-label="Ampliar foto: Corte de listón en la entrada de la Unidad Académica de Sistemas"><img src="img/fotos/inauguracion-01-sm.webp" srcset="img/fotos/inauguracion-01-sm.webp 760w, img/fotos/inauguracion-01.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="900" alt="Corte de listón en la entrada de la Unidad Académica de Sistemas" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Corte de listón en la entrada de la Unidad Académica de Sistemas</span></li>
+          <li class="galeria__item" data-cat="inauguracion"><button type="button" class="foto-btn" data-foto="inauguracion-02" data-grande="img/fotos/inauguracion-02.webp" aria-label="Ampliar foto: Celebración al declarar inaugurada la Expo Sistemas 2026"><img src="img/fotos/inauguracion-02-sm.webp" srcset="img/fotos/inauguracion-02-sm.webp 760w, img/fotos/inauguracion-02.webp 1599w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1599" height="1066" alt="Celebración al declarar inaugurada la Expo Sistemas 2026" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Celebración al declarar inaugurada la Expo Sistemas 2026</span></li>
+          <li class="galeria__item" data-cat="inauguracion"><button type="button" class="foto-btn" data-foto="inauguracion-03" data-grande="img/fotos/inauguracion-03.webp" aria-label="Ampliar foto: Corte de listón inaugural"><img src="img/fotos/inauguracion-03-sm.webp" srcset="img/fotos/inauguracion-03-sm.webp 760w, img/fotos/inauguracion-03.webp 1599w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1599" height="1066" alt="Corte de listón inaugural" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Corte de listón inaugural</span></li>
+          <li class="galeria__item" data-cat="inauguracion"><button type="button" class="foto-btn" data-foto="inauguracion-04" data-grande="img/fotos/inauguracion-04.webp" aria-label="Ampliar foto: Mensaje de bienvenida en la inauguración"><img src="img/fotos/inauguracion-04-sm.webp" srcset="img/fotos/inauguracion-04-sm.webp 760w, img/fotos/inauguracion-04.webp 1599w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1599" height="1066" alt="Mensaje de bienvenida en la inauguración" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Mensaje de bienvenida en la inauguración</span></li>
+          <li class="galeria__item" data-cat="inauguracion"><button type="button" class="foto-btn" data-foto="inauguracion-05" data-grande="img/fotos/inauguracion-05.webp" aria-label="Ampliar foto: Aplausos durante la ceremonia de inauguración"><img src="img/fotos/inauguracion-05-sm.webp" srcset="img/fotos/inauguracion-05-sm.webp 760w, img/fotos/inauguracion-05.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="900" alt="Aplausos durante la ceremonia de inauguración" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Aplausos durante la ceremonia de inauguración</span></li>
+          <li class="galeria__item" data-cat="inauguracion"><button type="button" class="foto-btn" data-foto="inauguracion-06" data-grande="img/fotos/inauguracion-06.webp" aria-label="Ampliar foto: Foto grupal con equipos, autoridades y docentes"><img src="img/fotos/inauguracion-06.webp" width="720" height="480" alt="Foto grupal con equipos, autoridades y docentes" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Foto grupal con equipos, autoridades y docentes</span></li>
+          <li class="galeria__item" data-cat="inauguracion"><button type="button" class="foto-btn" data-foto="inauguracion-07" data-grande="img/fotos/inauguracion-07.webp" aria-label="Ampliar foto: Estudiantes y docentes en la entrada de la Unidad Académica de Sistemas"><img src="img/fotos/inauguracion-07.webp" width="720" height="480" alt="Estudiantes y docentes en la entrada de la Unidad Académica de Sistemas" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Estudiantes y docentes en la entrada de la Unidad Académica de Sistemas</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-01" data-grande="img/fotos/stands-01.webp" aria-label="Ampliar foto: Recorrido de las autoridades por los stands"><img src="img/fotos/stands-01-sm.webp" srcset="img/fotos/stands-01-sm.webp 760w, img/fotos/stands-01.webp 1599w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1599" height="1066" alt="Recorrido de las autoridades por los stands" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Recorrido de las autoridades por los stands</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-02" data-grande="img/fotos/stands-02.webp" aria-label="Ampliar foto: Recorrido de las autoridades por los stands"><img src="img/fotos/stands-02-sm.webp" srcset="img/fotos/stands-02-sm.webp 760w, img/fotos/stands-02.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="900" alt="Recorrido de las autoridades por los stands" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Recorrido de las autoridades por los stands</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-03" data-grande="img/fotos/stands-03.webp" aria-label="Ampliar foto: Demostración del generador eólico G.E.N.E.S.I.S."><img src="img/fotos/stands-03-sm.webp" srcset="img/fotos/stands-03-sm.webp 760w, img/fotos/stands-03.webp 1599w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1599" height="1066" alt="Demostración del generador eólico G.E.N.E.S.I.S." loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Demostración del generador eólico G.E.N.E.S.I.S.</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-04" data-grande="img/fotos/stands-04.webp" aria-label="Ampliar foto: Equipo de LógiVenn Lab en su stand"><img src="img/fotos/stands-04-sm.webp" srcset="img/fotos/stands-04-sm.webp 760w, img/fotos/stands-04.webp 1599w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1599" height="1066" alt="Equipo de LógiVenn Lab en su stand" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Equipo de LógiVenn Lab en su stand</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-05" data-grande="img/fotos/stands-05.webp" aria-label="Ampliar foto: Visita a uno de los stands de software"><img src="img/fotos/stands-05-sm.webp" srcset="img/fotos/stands-05-sm.webp 760w, img/fotos/stands-05.webp 1599w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1599" height="1066" alt="Visita a uno de los stands de software" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Visita a uno de los stands de software</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-06" data-grande="img/fotos/stands-06.webp" aria-label="Ampliar foto: Stand de la Comunidad Robótica ITCM"><img src="img/fotos/stands-06.webp" width="720" height="480" alt="Stand de la Comunidad Robótica ITCM" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Stand de la Comunidad Robótica ITCM</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-07" data-grande="img/fotos/stands-07.webp" aria-label="Ampliar foto: Demostración en el stand de la Comunidad Robótica"><img src="img/fotos/stands-07-sm.webp" srcset="img/fotos/stands-07-sm.webp 760w, img/fotos/stands-07.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="1200" alt="Demostración en el stand de la Comunidad Robótica" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Demostración en el stand de la Comunidad Robótica</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-08" data-grande="img/fotos/stands-08.webp" aria-label="Ampliar foto: Un proyecto se prueba con control de videojuego"><img src="img/fotos/stands-08-sm.webp" srcset="img/fotos/stands-08-sm.webp 760w, img/fotos/stands-08.webp 1280w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1280" height="960" alt="Un proyecto se prueba con control de videojuego" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Un proyecto se prueba con control de videojuego</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-09" data-grande="img/fotos/stands-09.webp" aria-label="Ampliar foto: Equipo de ModuLab en su stand"><img src="img/fotos/stands-09-sm.webp" srcset="img/fotos/stands-09-sm.webp 760w, img/fotos/stands-09.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="1200" alt="Equipo de ModuLab en su stand" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Equipo de ModuLab en su stand</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-10" data-grande="img/fotos/stands-10.webp" aria-label="Ampliar foto: Demostración de un robot en los stands"><img src="img/fotos/stands-10-sm.webp" srcset="img/fotos/stands-10-sm.webp 760w, img/fotos/stands-10.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="1200" alt="Demostración de un robot en los stands" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Demostración de un robot en los stands</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-11" data-grande="img/fotos/stands-11.webp" aria-label="Ampliar foto: Saludo en uno de los stands"><img src="img/fotos/stands-11-sm.webp" srcset="img/fotos/stands-11-sm.webp 760w, img/fotos/stands-11.webp 1599w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1599" height="1066" alt="Saludo en uno de los stands" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Saludo en uno de los stands</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-12" data-grande="img/fotos/stands-12.webp" aria-label="Ampliar foto: Los stands vistos desde el segundo piso"><img src="img/fotos/stands-12-sm.webp" srcset="img/fotos/stands-12-sm.webp 760w, img/fotos/stands-12.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="1200" alt="Los stands vistos desde el segundo piso" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Los stands vistos desde el segundo piso</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-13" data-grande="img/fotos/stands-13.webp" aria-label="Ampliar foto: Visitantes recorren los stands"><img src="img/fotos/stands-13-sm.webp" srcset="img/fotos/stands-13-sm.webp 760w, img/fotos/stands-13.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="1200" alt="Visitantes recorren los stands" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Visitantes recorren los stands</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-14" data-grande="img/fotos/stands-14.webp" aria-label="Ampliar foto: La Unidad Académica de Sistemas, llena de proyectos"><img src="img/fotos/stands-14-sm.webp" srcset="img/fotos/stands-14-sm.webp 760w, img/fotos/stands-14.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="1200" alt="La Unidad Académica de Sistemas, llena de proyectos" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">La Unidad Académica de Sistemas, llena de proyectos</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-15" data-grande="img/fotos/stands-15.webp" aria-label="Ampliar foto: Visitantes conocen el generador eólico G.E.N.E.S.I.S."><img src="img/fotos/stands-15-sm.webp" srcset="img/fotos/stands-15-sm.webp 760w, img/fotos/stands-15.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="1200" alt="Visitantes conocen el generador eólico G.E.N.E.S.I.S." loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Visitantes conocen el generador eólico G.E.N.E.S.I.S.</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-16" data-grande="img/fotos/stands-16.webp" aria-label="Ampliar foto: Visitantes en el stand de LógiVenn Lab"><img src="img/fotos/stands-16-sm.webp" srcset="img/fotos/stands-16-sm.webp 760w, img/fotos/stands-16.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="900" alt="Visitantes en el stand de LógiVenn Lab" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Visitantes en el stand de LógiVenn Lab</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-17" data-grande="img/fotos/stands-17.webp" aria-label="Ampliar foto: Explicación de un proyecto a los visitantes"><img src="img/fotos/stands-17-sm.webp" srcset="img/fotos/stands-17-sm.webp 760w, img/fotos/stands-17.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="1200" alt="Explicación de un proyecto a los visitantes" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Explicación de un proyecto a los visitantes</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-18" data-grande="img/fotos/stands-18.webp" aria-label="Ampliar foto: Conversación en uno de los stands"><img src="img/fotos/stands-18-sm.webp" srcset="img/fotos/stands-18-sm.webp 760w, img/fotos/stands-18.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="1200" alt="Conversación en uno de los stands" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Conversación en uno de los stands</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-19" data-grande="img/fotos/stands-19.webp" aria-label="Ampliar foto: Revisión de un proyecto en su stand"><img src="img/fotos/stands-19-sm.webp" srcset="img/fotos/stands-19-sm.webp 760w, img/fotos/stands-19.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="1200" alt="Revisión de un proyecto en su stand" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Revisión de un proyecto en su stand</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-20" data-grande="img/fotos/stands-20.webp" aria-label="Ampliar foto: Comunidad Robótica ITCM"><img src="img/fotos/stands-20-sm.webp" srcset="img/fotos/stands-20-sm.webp 760w, img/fotos/stands-20.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="900" alt="Comunidad Robótica ITCM" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Comunidad Robótica ITCM</span></li>
+          <li class="galeria__item" data-cat="stands"><button type="button" class="foto-btn" data-foto="stands-21" data-grande="img/fotos/stands-21.webp" aria-label="Ampliar foto: La mascota de la Comunidad Robótica ITCM"><img src="img/fotos/stands-21-sm.webp" srcset="img/fotos/stands-21-sm.webp 760w, img/fotos/stands-21.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="1200" alt="La mascota de la Comunidad Robótica ITCM" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">La mascota de la Comunidad Robótica ITCM</span></li>
+          <li class="galeria__item" data-cat="presentaciones"><button type="button" class="foto-btn" data-foto="presentaciones-01" data-grande="img/fotos/presentaciones-01.webp" aria-label="Ampliar foto: La sala, lista para las presentaciones"><img src="img/fotos/presentaciones-01-sm.webp" srcset="img/fotos/presentaciones-01-sm.webp 760w, img/fotos/presentaciones-01.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="1200" alt="La sala, lista para las presentaciones" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">La sala, lista para las presentaciones</span></li>
+          <li class="galeria__item" data-cat="presentaciones"><button type="button" class="foto-btn" data-foto="presentaciones-02" data-grande="img/fotos/presentaciones-02.webp" aria-label="Ampliar foto: Presentación de PiraCalc ante el jurado"><img src="img/fotos/presentaciones-02.webp" width="720" height="540" alt="Presentación de PiraCalc ante el jurado" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Presentación de PiraCalc ante el jurado</span></li>
+          <li class="galeria__item" data-cat="presentaciones"><button type="button" class="foto-btn" data-foto="presentaciones-03" data-grande="img/fotos/presentaciones-03.webp" aria-label="Ampliar foto: Presentación de GachaList ante el jurado"><img src="img/fotos/presentaciones-03.webp" width="720" height="540" alt="Presentación de GachaList ante el jurado" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Presentación de GachaList ante el jurado</span></li>
+          <li class="galeria__item" data-cat="presentaciones"><button type="button" class="foto-btn" data-foto="presentaciones-04" data-grande="img/fotos/presentaciones-04.webp" aria-label="Ampliar foto: Presentación de G.E.N.E.S.I.S. ante el jurado"><img src="img/fotos/presentaciones-04.webp" width="720" height="540" alt="Presentación de G.E.N.E.S.I.S. ante el jurado" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Presentación de G.E.N.E.S.I.S. ante el jurado</span></li>
+          <li class="galeria__item" data-cat="presentaciones"><button type="button" class="foto-btn" data-foto="presentaciones-05" data-grande="img/fotos/presentaciones-05.webp" aria-label="Ampliar foto: Demostración de LógiVenn Lab ante el jurado"><img src="img/fotos/presentaciones-05-sm.webp" srcset="img/fotos/presentaciones-05-sm.webp 760w, img/fotos/presentaciones-05.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="1200" alt="Demostración de LógiVenn Lab ante el jurado" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Demostración de LógiVenn Lab ante el jurado</span></li>
+          <li class="galeria__item" data-cat="presentaciones"><button type="button" class="foto-btn" data-foto="presentaciones-06" data-grande="img/fotos/presentaciones-06.webp" aria-label="Ampliar foto: Presentación de Rompetuercas, robot de combate"><img src="img/fotos/presentaciones-06-sm.webp" srcset="img/fotos/presentaciones-06-sm.webp 760w, img/fotos/presentaciones-06.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="1200" alt="Presentación de Rompetuercas, robot de combate" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Presentación de Rompetuercas, robot de combate</span></li>
+          <li class="galeria__item" data-cat="presentaciones"><button type="button" class="foto-btn" data-foto="presentaciones-07" data-grande="img/fotos/presentaciones-07.webp" aria-label="Ampliar foto: Turno de preguntas del jurado"><img src="img/fotos/presentaciones-07-sm.webp" srcset="img/fotos/presentaciones-07-sm.webp 760w, img/fotos/presentaciones-07.webp 1280w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1280" height="960" alt="Turno de preguntas del jurado" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Turno de preguntas del jurado</span></li>
+          <li class="galeria__item" data-cat="presentaciones"><button type="button" class="foto-btn" data-foto="presentaciones-08" data-grande="img/fotos/presentaciones-08.webp" aria-label="Ampliar foto: Durante las presentaciones"><img src="img/fotos/presentaciones-08-sm.webp" srcset="img/fotos/presentaciones-08-sm.webp 760w, img/fotos/presentaciones-08.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="900" alt="Durante las presentaciones" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Durante las presentaciones</span></li>
+          <li class="galeria__item" data-cat="premiacion"><button type="button" class="foto-btn" data-foto="premiacion-01" data-grande="img/fotos/premiacion-01.webp" aria-label="Ampliar foto: El público espera el anuncio de los ganadores"><img src="img/fotos/premiacion-01.webp" width="720" height="540" alt="El público espera el anuncio de los ganadores" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">El público espera el anuncio de los ganadores</span></li>
+          <li class="galeria__item" data-cat="premiacion"><button type="button" class="foto-btn" data-foto="premiacion-02" data-grande="img/fotos/premiacion-02.webp" aria-label="Ampliar foto: Clausura y anuncio de los ganadores"><img src="img/fotos/premiacion-02.webp" width="720" height="540" alt="Clausura y anuncio de los ganadores" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Clausura y anuncio de los ganadores</span></li>
+          <li class="galeria__item" data-cat="premiacion"><button type="button" class="foto-btn" data-foto="premiacion-03" data-grande="img/fotos/premiacion-03.webp" aria-label="Ampliar foto: Los trofeos de la Expo Sistemas 2026"><img src="img/fotos/premiacion-03-sm.webp" srcset="img/fotos/premiacion-03-sm.webp 760w, img/fotos/premiacion-03.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="900" alt="Los trofeos de la Expo Sistemas 2026" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Los trofeos de la Expo Sistemas 2026</span></li>
+          <li class="galeria__item" data-cat="premiacion"><button type="button" class="foto-btn" data-foto="premiacion-04" data-grande="img/fotos/premiacion-04.webp" aria-label="Ampliar foto: Entrega de premios"><img src="img/fotos/premiacion-04-sm.webp" srcset="img/fotos/premiacion-04-sm.webp 760w, img/fotos/premiacion-04.webp 1280w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1280" height="960" alt="Entrega de premios" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Entrega de premios</span></li>
+          <li class="galeria__item" data-cat="premiacion"><button type="button" class="foto-btn" data-foto="premiacion-05" data-grande="img/fotos/premiacion-05.webp" aria-label="Ampliar foto: Entrega de premios"><img src="img/fotos/premiacion-05-sm.webp" srcset="img/fotos/premiacion-05-sm.webp 720w, img/fotos/premiacion-05.webp 921w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="921" height="1280" alt="Entrega de premios" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Entrega de premios</span></li>
+          <li class="galeria__item" data-cat="premiacion"><button type="button" class="foto-btn" data-foto="premiacion-06" data-grande="img/fotos/premiacion-06.webp" aria-label="Ampliar foto: Entrega de premios"><img src="img/fotos/premiacion-06-sm.webp" srcset="img/fotos/premiacion-06-sm.webp 748w, img/fotos/premiacion-06.webp 958w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="958" height="1280" alt="Entrega de premios" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Entrega de premios</span></li>
+          <li class="galeria__item" data-cat="premiacion"><button type="button" class="foto-btn" data-foto="premiacion-07" data-grande="img/fotos/premiacion-07.webp" aria-label="Ampliar foto: Entrega de premios"><img src="img/fotos/premiacion-07-sm.webp" srcset="img/fotos/premiacion-07-sm.webp 562w, img/fotos/premiacion-07.webp 900w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="900" height="1600" alt="Entrega de premios" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Entrega de premios</span></li>
+          <li class="galeria__item" data-cat="premiacion"><button type="button" class="foto-btn" data-foto="premiacion-08" data-grande="img/fotos/premiacion-08.webp" aria-label="Ampliar foto: Foto grupal al cierre de la premiación"><img src="img/fotos/premiacion-08-sm.webp" srcset="img/fotos/premiacion-08-sm.webp 760w, img/fotos/premiacion-08.webp 1280w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1280" height="692" alt="Foto grupal al cierre de la premiación" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Foto grupal al cierre de la premiación</span></li>
+          <li class="galeria__item" data-cat="premiacion"><button type="button" class="foto-btn" data-foto="premiacion-09" data-grande="img/fotos/premiacion-09.webp" aria-label="Ampliar foto: Foto del recuerdo al cierre de la Expo"><img src="img/fotos/premiacion-09.webp" width="720" height="540" alt="Foto del recuerdo al cierre de la Expo" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Foto del recuerdo al cierre de la Expo</span></li>
+          <li class="galeria__item" data-cat="premiacion"><button type="button" class="foto-btn" data-foto="premiacion-10" data-grande="img/fotos/premiacion-10.webp" aria-label="Ampliar foto: Foto del recuerdo al cierre de la Expo"><img src="img/fotos/premiacion-10-sm.webp" srcset="img/fotos/premiacion-10-sm.webp 760w, img/fotos/premiacion-10.webp 1600w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1600" height="900" alt="Foto del recuerdo al cierre de la Expo" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Foto del recuerdo al cierre de la Expo</span></li>
+          <li class="galeria__item" data-cat="premiacion"><button type="button" class="foto-btn" data-foto="premiacion-11" data-grande="img/fotos/premiacion-11.webp" aria-label="Ampliar foto: Foto del recuerdo al cierre de la Expo"><img src="img/fotos/premiacion-11-sm.webp" srcset="img/fotos/premiacion-11-sm.webp 760w, img/fotos/premiacion-11.webp 1280w" sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 300px" width="1280" height="960" alt="Foto del recuerdo al cierre de la Expo" loading="lazy" decoding="async"></button><span class="galeria__cap" aria-hidden="true">Foto del recuerdo al cierre de la Expo</span></li>
+        </ul>
       </div>
+    </section>
 
-      <!-- ============ HORARIOS (2 salas en paralelo) ============ -->
-      <div class="wrap horarios" id="horarios">
+    <!-- ============ PROYECTOS ============ -->
+    <section class="sec" id="proyectos">
+      <div class="wrap">
         <header class="sec__head reveal">
-          <p class="eyebrow">// Martes 8 de diciembre · Presentaciones</p>
+          <p class="eyebrow">// Los 16 proyectos</p>
           <h2>Proyectos, salas y horarios</h2>
-          <p>Los 16 proyectos presentan en dos salas al mismo tiempo. Cada turno dura 15 minutos y empieza a la hora indicada. Tu número de stand no cambia.</p>
+          <p>Así se organizaron las presentaciones del martes 8 de diciembre: dos salas al mismo tiempo, turnos de 15 minutos y dos descansos.</p>
         </header>
 
         <div class="salas">
           <section class="sala reveal" aria-labelledby="salaA">
             <h3 class="sala__titulo" id="salaA">Sala A</h3>
             <ol class="turnos">
-              <li><time>10:00</time><div><b>Prototipo Grúa STS</b><span>Desarrollo de software · Stand 1</span></div></li>
+              <li><time>10:00</time><div><b>Prototipo Grúa STS <em class="sello">El más innovador</em></b><span>Desarrollo de software · Stand 1</span></div></li>
               <li><time>10:17</time><div><b>ModuLab</b><span>Inteligencia artificial · Stand 4</span></div></li>
               <li><time>10:34</time><div><b>G.E.N.E.S.I.S.</b><span>Robótica e IoT · Stand 8</span></div></li>
               <li><time>10:51</time><div><b>GachaList</b><span>Innovación tecnológica · Stand 10</span></div></li>
               <li class="turnos__pausa"><time>11:08</time><div><b>Descanso</b><span>Hasta las 11:18</span></div></li>
-              <li><time>11:18</time><div><b>PiraCalc</b><span>Desarrollo de software · Stand 5</span></div></li>
+              <li><time>11:18</time><div><b>PiraCalc <em class="sello">Excelencia técnica</em></b><span>Desarrollo de software · Stand 5</span></div></li>
               <li><time>11:35</time><div><b>Primo Técnico</b><span>Inteligencia artificial · Stand 12</span></div></li>
               <li class="turnos__pausa"><time>11:52</time><div><b>Descanso</b><span>Hasta las 12:02</span></div></li>
               <li><time>12:02</time><div><b>LógiVenn Lab</b><span>Desarrollo de software · Stand 14</span></div></li>
@@ -371,7 +354,7 @@
             <ol class="turnos">
               <li><time>10:00</time><div><b>Socio Digital</b><span>Inteligencia artificial · Stand 2</span></div></li>
               <li><time>10:17</time><div><b>Nera</b><span>Robótica e IoT · Stand 3</span></div></li>
-              <li><time>10:34</time><div><b>SafeRoute</b><span>Desarrollo de software · Stand 7</span></div></li>
+              <li><time>10:34</time><div><b>SafeRoute <em class="sello">Impacto social</em></b><span>Desarrollo de software · Stand 7</span></div></li>
               <li><time>10:51</time><div><b>Gaolda IDE</b><span>Inteligencia artificial · Stand 9</span></div></li>
               <li class="turnos__pausa"><time>11:08</time><div><b>Descanso</b><span>Hasta las 11:18</span></div></li>
               <li><time>11:18</time><div><b>QuincenaClara</b><span>Innovación tecnológica · Stand 6</span></div></li>
@@ -387,218 +370,115 @@
           <li><time>12:36 – 13:00</time><span>Deliberación del jurado</span></li>
           <li><time>13:00</time><span>Clausura y anuncio de ganadores</span></li>
         </ol>
-
-        <div class="mini mini--aviso reveal horarios__nota">
-          <h3>Si presentas</h3>
-          <p>Llega a tu sala desde el turno anterior al tuyo, con tu laptop, cargador y adaptador HDMI listos. Mientras presentas, deja en tu stand a un integrante o el letrero «Estamos presentando».</p>
-        </div>
       </div>
     </section>
 
-    <!-- ============ EVALUACIÓN ============ -->
-    <section class="sec sec--alt" id="evaluacion">
+    <!-- ============ CONVOCATORIA (archivo) ============ -->
+    <section class="sec sec--alt" id="convocatoria">
       <div class="wrap">
         <header class="sec__head reveal">
-          <p class="eyebrow">// 04 · Evaluación</p>
-          <h2>¿Qué califica el jurado?</h2>
-          <p>Cada sala tiene su propio jurado, que ve todas las presentaciones de su sala y califica cada criterio de 1 a 5. Con esos criterios se decide cada <a class="enlace" href="#premios">premio</a>.</p>
+          <p class="eyebrow">// Cómo funcionó</p>
+          <h2>La convocatoria 2026</h2>
+          <p>El Capítulo Estudiantil ACM y el Departamento de Sistemas y Computación invitaron a todo el alumnado de la carrera, de cualquier semestre, a presentar un prototipo funcionando. La inteligencia artificial estaba permitida, declarando qué se usó y para qué.</p>
         </header>
 
+        <h3 class="sub reveal">Seis categorías</h3>
+        <div class="cats">
+          <article class="cat reveal">
+            <div class="hex"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="22" rx="2"/><path d="M4 38h40M21 17l-5 4 5 4m6-8 5 4-5 4"/></svg></div>
+            <h4>Desarrollo de software</h4>
+            <p>Aplicaciones web, móviles o de escritorio, videojuegos y sistemas para escuelas, negocios u organizaciones.</p>
+          </article>
+          <article class="cat reveal">
+            <div class="hex"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8v32M24 12c-3-5-12-3-11 4-5 1-6 8-2 11-2 5 3 10 8 8 1 3 5 3 5 0M24 12c3-5 12-3 11 4 5 1 6 8 2 11 2 5-3 10-8 8-1 3-5 3-5 0"/><path d="M17 20h4m6 8h4m-14 2h3m7-12h3"/></svg></div>
+            <h4>Inteligencia artificial</h4>
+            <p>Agentes y asistentes, modelos de clasificación o predicción, visión por computadora y procesamiento de lenguaje.</p>
+          </article>
+          <article class="cat reveal">
+            <div class="hex"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="16" width="24" height="18" rx="4"/><circle cx="19" cy="24" r="2.500"/><circle cx="29" cy="24" r="2.500"/><path d="M24 16v-6m0 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 30h10M8 22v6m32-6v6M18 34v6h12v-6"/></svg></div>
+            <h4>Robótica e IoT</h4>
+            <p>Robots, sensores, sistemas embebidos, automatización y dispositivos conectados que interactúan con el mundo físico.</p>
+          </article>
+          <article class="cat reveal">
+            <div class="hex"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 9 12v11c0 9 6.500 15.500 15 19 8.500-3.500 15-10 15-19V12z"/><rect x="18" y="23" width="12" height="9" rx="1.500"/><path d="M20.500 23v-3a3.500 3.500 0 0 1 7 0v3"/></svg></div>
+            <h4>Redes y ciberseguridad</h4>
+            <p>Infraestructura y monitoreo de redes, herramientas de protección, criptografía y análisis de seguridad con fines defensivos.</p>
+          </article>
+          <article class="cat reveal">
+            <div class="hex"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="12" rx="13" ry="5"/><path d="M11 12v8c0 2.800 5.800 5 13 5s13-2.200 13-5v-8M11 20v8c0 2.800 5.800 5 13 5s13-2.200 13-5v-8M11 28v8c0 2.800 5.800 5 13 5s13-2.200 13-5v-8"/></svg></div>
+            <h4>Ciencia de datos</h4>
+            <p>Análisis y visualización de datos, tableros, modelos estadísticos y bases de datos que ayudan a tomar decisiones.</p>
+          </article>
+          <article class="cat reveal">
+            <div class="hex"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 31a11 11 0 1 1 14 0c-1.500 1.300-2 2.500-2 4H19c0-1.500-.5-2.700-2-4zM19 40h10M21 44h6"/><circle cx="24" cy="22" r="3.500"/><path d="M24 15v3.500m0 7V29m-7-7h3.500m7 0H31"/></svg></div>
+            <h4>Innovación tecnológica</h4>
+            <p>Propuestas que combinan varias áreas o no caben en las demás: ideas nuevas con base tecnológica y un prototipo que las respalde.</p>
+          </article>
+        </div>
+
+        <h3 class="sub reveal">Lo que calificó el jurado</h3>
         <div class="rubrica">
-          <article class="crit reveal">
-            <div class="crit__top"><h3>Impacto social</h3></div>
-            <p>El proyecto atiende una necesidad real y queda claro a quién beneficia y cómo contribuye a la sociedad.</p>
-          </article>
-          <article class="crit reveal">
-            <div class="crit__top"><h3>Innovación</h3></div>
-            <p>La idea o la forma de resolver el problema es original y aporta algo propio.</p>
-          </article>
-          <article class="crit reveal">
-            <div class="crit__top"><h3>Funcionamiento</h3></div>
-            <p>El prototipo funciona en vivo y hace lo que el equipo dice que hace.</p>
-          </article>
-          <article class="crit reveal">
-            <div class="crit__top"><h3>Calidad técnica</h3></div>
-            <p>El trabajo técnico es sólido, estable y está bien resuelto.</p>
-          </article>
-          <article class="crit reveal">
-            <div class="crit__top"><h3>Comunicación</h3></div>
-            <p>La explicación es clara, ordenada y respeta el tiempo.</p>
-          </article>
+          <article class="crit reveal"><span class="crit__n">1</span><h4>Impacto social</h4><p>El proyecto atiende una necesidad real y queda claro a quién beneficia y cómo contribuye a la sociedad.</p></article>
+          <article class="crit reveal"><span class="crit__n">2</span><h4>Innovación</h4><p>La idea o la forma de resolver el problema es original y aporta algo propio.</p></article>
+          <article class="crit reveal"><span class="crit__n">3</span><h4>Funcionamiento</h4><p>El prototipo funciona en vivo y hace lo que el equipo dice que hace.</p></article>
+          <article class="crit reveal"><span class="crit__n">4</span><h4>Calidad técnica</h4><p>El trabajo técnico es sólido, estable y está bien resuelto.</p></article>
+          <article class="crit reveal"><span class="crit__n">5</span><h4>Comunicación</h4><p>La explicación es clara, ordenada y respeta el tiempo.</p></article>
         </div>
+        <p class="nota reveal">Cada sala tuvo su propio jurado, que vio todas las presentaciones de su sala y calificó cada criterio de 1 a 5.</p>
+
+        <details class="bases-det reveal">
+          <summary>Consulta las bases completas de la convocatoria</summary>
+          <div class="bases">
+            <article class="panel">
+              <h4><span class="num">A</span>¿Quién podía participar?</h4>
+              <ul class="lista">
+                <li>Estudiantes de <strong>Ingeniería en Sistemas Computacionales</strong> del Instituto Tecnológico de Ciudad Madero, de cualquier semestre.</li>
+                <li>De forma <strong>individual o en equipos de hasta 3 personas</strong>.</li>
+                <li>Cada estudiante podía participar con <strong>un solo proyecto</strong>.</li>
+                <li>La participación <strong>no tuvo costo</strong>.</li>
+              </ul>
+            </article>
+            <article class="panel">
+              <h4><span class="num">B</span>¿Qué proyectos se aceptaron?</h4>
+              <ul class="lista">
+                <li>Proyectos de software, o de hardware con software, <strong>hechos por quienes los presentaron</strong>.</li>
+                <li>Proyectos de una materia del semestre o proyectos propios desarrollados durante 2026.</li>
+                <li>Con un <strong>prototipo que funcionara</strong> y pudiera mostrarse en vivo el día de la expo.</li>
+                <li>Inscritos en una de las seis categorías.</li>
+              </ul>
+            </article>
+            <article class="panel">
+              <h4><span class="num">C</span>Reglas</h4>
+              <ul class="lista">
+                <li>Trabajo propio. Se permitió usar bibliotecas, servicios e inteligencia artificial, <strong>declarando en el registro</strong> qué se usó y para qué.</li>
+                <li>Al menos una persona del equipo en el stand durante la expo, salvo durante su presentación.</li>
+                <li><strong>Vestimenta formal</strong> para todos los integrantes.</li>
+                <li>Sin <strong>datos personales reales</strong> de terceros: solo datos de prueba o anonimizados.</li>
+                <li>La decisión del jurado fue inapelable y la participación, independiente de la calificación de cualquier materia.</li>
+              </ul>
+            </article>
+            <article class="panel">
+              <h4><span class="num">D</span>El formato del día</h4>
+              <ul class="lista">
+                <li>Cada proyecto tuvo una mesa con conexión eléctrica para mostrarlo a visitantes, docentes y jurado.</li>
+                <li>Cada equipo presentó en su sala un turno de <strong>15 minutos</strong>: 5 de exposición, 5 de demostración y 5 de preguntas.</li>
+                <li>Una persona del capítulo mostraba letreros de tiempo: <strong>PROTOTIPO</strong>, <strong>PREGUNTAS</strong>, <strong>1&nbsp;MINUTO</strong> y <strong>TIEMPO</strong>.</li>
+                <li>El club de robótica expuso sus proyectos afuera de la Unidad Académica de Sistemas.</li>
+              </ul>
+            </article>
+          </div>
+        </details>
       </div>
     </section>
 
-    <!-- ============ PREMIOS ============ -->
-    <section class="sec" id="premios">
-      <div class="wrap">
-        <header class="sec__head reveal">
-          <p class="eyebrow">// 05 · Ganadores</p>
-          <h2>Ganadores de la Expo Sistemas 2026</h2>
-          <p>El jurado entregó los tres premios en la clausura del martes 8 de diciembre. ¡Felicidades a los ganadores y gracias a los 16 equipos que presentaron sus proyectos!</p>
-        </header>
-
-        <div class="premios">
-          <article class="premio premio--top reveal">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="16" r="5"/><circle cx="33" cy="18" r="4"/><path d="M6 38c0-7 5-11 11-11s11 4 11 11M30 27c6-.5 12 3 12 10"/></svg>
-            <h3>Impacto social</h3>
-            <p>El proyecto que más puede contribuir a la sociedad.</p>
-            <div class="ganador">
-              <small>Ganador</small>
-              <b>SafeRoute</b>
-              <span>Desarrollo de software</span>
-              <span>Aylin Herrera Martínez, Gerson Guerrero Hinojosa y Dan Eliezer Rosales Salvador</span>
-            </div>
-          </article>
-          <article class="premio premio--top reveal">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 31c-4-3-6.500-7-6.500-11.500a12.500 12.500 0 0 1 25 0C36.500 24 34.500 28 30 31v4H18zM19 40h10M24 2v3M8 8l2 2m30-2-2 2"/></svg>
-            <h3>El más innovador</h3>
-            <p>La idea o la solución más original.</p>
-            <div class="ganador">
-              <small>Ganador</small>
-              <b>Prototipo Grúa STS</b>
-              <span>Desarrollo de software</span>
-              <span>Jesús Enrique Castillo Ruiz</span>
-            </div>
-          </article>
-          <article class="premio premio--top reveal">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="14" width="20" height="20" rx="3"/><path d="m19.500 24 3 3 6-6M19 8v6m5-6v6m5-6v6M19 34v6m5-6v6m5-6v6M8 19h6m-6 5h6m-6 5h6m20-10h6m-6 5h6m-6 5h6"/></svg>
-            <h3>Excelencia técnica</h3>
-            <p>El proyecto mejor construido: sólido, estable y bien resuelto.</p>
-            <div class="ganador">
-              <small>Ganador</small>
-              <b>PiraCalc</b>
-              <span>Desarrollo de software</span>
-              <span>Jorge Emilio Hernández Silva</span>
-            </div>
-          </article>
-          <article class="premio reveal">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="24" rx="2"/><path d="M15 16h18m-18 6h10"/><circle cx="32" cy="32" r="5"/><path d="m29 36-1.500 7 4.500-2.500 4.500 2.500L35 36"/></svg>
-            <h3>Constancia de participación</h3>
-            <p>Para todos los equipos que presentaron su proyecto.</p>
-          </article>
-        </div>
-
-        <article class="mini premios__como reveal">
-          <h3>¿Cómo se decidió cada premio?</h3>
-          <p>Cada premio tuvo su propio puntaje sobre 100: su criterio principal (Impacto social, Innovación o Calidad técnica, respectivamente) valió 50 puntos, el funcionamiento 20 y cada uno de los otros tres criterios 10. Para ganar, el prototipo debía funcionar por lo menos en su parte principal, y un proyecto solo podía ganar un premio.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ FECHAS ============ -->
-    <section class="sec sec--alt" id="fechas">
-      <div class="wrap">
-        <header class="sec__head reveal">
-          <p class="eyebrow">// 06 · Fechas</p>
-          <h2>Fechas clave</h2>
-        </header>
-
-        <ol class="linea">
-          <li class="reveal" data-fecha="2026-12-05T00:00:00-06:00">
-            <time>Vie 4 dic · 23:59 h</time>
-            <h3>Cierre del registro</h3>
-            <p>Último momento para enviar el formulario.</p>
-          </li>
-          <li class="reveal" data-fecha="2026-12-08T00:00:00-06:00">
-            <time>Lun 7 dic</time>
-            <h3>Stands, salas y horarios</h3>
-            <p>Publicados en <a class="enlace" href="#horarios">Horarios</a>: proyectos aceptados, stand, sala y hora de cada presentación.</p>
-          </li>
-          <li class="reveal" data-fecha="2026-12-05T00:00:00-06:00">
-            <time>Vie 4 dic</time>
-            <h3>Prueba de equipo</h3>
-            <p>Opcional: prueba tu demostración en el lugar del evento.</p>
-          </li>
-          <li class="reveal" data-fecha="2026-12-08T09:00:00-06:00">
-            <time>Mar 8 dic · 8:00 h</time>
-            <h3>Montaje de stands</h3>
-            <p>Llega con tiempo para instalar y probar.</p>
-          </li>
-          <li class="reveal linea__main" data-fecha="2026-12-08T13:30:00-06:00">
-            <time>Mar 8 dic · 9:00 a 13:30 h</time>
-            <h3>Expo Sistemas 2026</h3>
-            <p>Unidad Académica de Sistemas, Campus II.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ REGISTRO ============ -->
-    <section class="sec sec--registro" id="registro">
-      <div class="wrap">
-        <div class="registro reveal">
-          <div class="registro__hex" aria-hidden="true"></div>
-          <p class="eyebrow">// Registro</p>
-          <h2 id="registroTitulo">Registra tu proyecto</h2>
-          <p class="registro__p" id="registroDetalle">El registro se amplió: cierra el <strong>viernes 4 de diciembre de 2026 a las 23:59 h</strong>. Te toma unos 3 minutos: solo necesitas el nombre del proyecto, su categoría, una o dos oraciones sobre el problema que resuelve y el nombre y número de control de cada integrante.</p>
-          <a class="btn btn--primary btn--lg" id="registroBoton" href="#registro" data-registro data-principal>
-            <span data-registro-texto>Abrir formulario de registro</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </a>
-          <p class="registro__nota" id="registroNota">El formulario se abre en Google Forms.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PREGUNTAS ============ -->
-    <section class="sec" id="preguntas">
-      <div class="wrap wrap--narrow">
-        <header class="sec__head reveal">
-          <p class="eyebrow">// 07 · Preguntas frecuentes</p>
-          <h2>Antes de que preguntes</h2>
-        </header>
-
-        <div class="faq reveal">
-          <details>
-            <summary>¿Puedo participar con el proyecto que hice para una materia?</summary>
-            <p>Sí. Puede ser un proyecto de una materia de este semestre o un proyecto propio desarrollado durante 2026. La expo es independiente de la calificación de la materia.</p>
-          </details>
-          <details data-empieza>
-            <summary>No tengo ningún proyecto, ¿todavía puedo participar?</summary>
-            <p>Sí. Regístrate con tu idea a más tardar el 4 de diciembre y construye un prototipo para el 8 de diciembre. No tiene que estar terminado: basta con que la parte principal funcione y puedas mostrarla en vivo. En la sección <a class="enlace" href="#empieza">¿Aún sin proyecto?</a> hay un plan e ideas para empezar.</p>
-          </details>
-          <details>
-            <summary>¿Puedo usar inteligencia artificial?</summary>
-            <p>Sí, con toda libertad. Lo que buscamos es resolver problemas. Solo declara en el registro qué herramientas usaste y para qué.</p>
-          </details>
-          <details>
-            <summary>Voy en primer semestre, ¿puedo participar?</summary>
-            <p>Sí. Puede participar cualquier estudiante de la carrera, de cualquier semestre y en cualquier categoría.</p>
-          </details>
-          <details>
-            <summary>¿Cuántas personas puede tener un equipo?</summary>
-            <p>Hasta 3. También puedes participar de forma individual. Cada estudiante participa con un solo proyecto.</p>
-          </details>
-          <details>
-            <summary>Mi proyecto todavía no está terminado, ¿me registro?</summary>
-            <p>Sí, siempre que para el 8 de diciembre tengas un prototipo que funcione y puedas mostrarlo en vivo. No necesitas tenerlo terminado para registrarte.</p>
-          </details>
-          <details>
-            <summary>No sé en qué categoría va mi proyecto</summary>
-            <p>Elige la que describa lo principal de lo que hace. Si combina varias áreas o no cabe en ninguna, regístralo en Innovación tecnológica.</p>
-          </details>
-          <details>
-            <summary>¿Los premios son por categoría?</summary>
-            <p>No. Las categorías sirven para organizar los stands y los turnos y para que el público sepa qué tipo de proyectos verá. Hay tres premios, Impacto social, El más innovador y Excelencia técnica, y todos los proyectos compiten por ellos. No hay votaciones del público ni en redes sociales: los decide el jurado. Todos los equipos reciben constancia de participación.</p>
-          </details>
-          <details>
-            <summary>¿Cómo será mi presentación?</summary>
-            <p>Tendrás 15 minutos en tu sala: 5 para explicar el problema y tu solución, 5 para mostrar el prototipo funcionando mientras lo explicas y 5 para responder las preguntas del jurado. Lleva tu laptop con su cargador y un adaptador HDMI, y espera en la primera fila desde el turno anterior al tuyo. Tu sala y la hora de tu presentación están en <a class="enlace" href="#horarios">Horarios</a>.</p>
-          </details>
-          <details>
-            <summary>¿Qué tengo que llevar el día de la expo?</summary>
-            <p>Tu computadora con cargador y adaptador HDMI, y todo lo que tu demostración necesite. Tendrás una mesa con conexión eléctrica. Si necesitas internet, más contactos o espacio adicional, indícalo en el registro.</p>
-          </details>
-          <details>
-            <summary>¿Hay código de vestimenta?</summary>
-            <p>Con vestimenta formal. Aplica para todos los integrantes del equipo durante todo el evento, desde la inauguración hasta la premiación.</p>
-          </details>
-          <details>
-            <summary>¿Tiene costo?</summary>
-            <p>No. Participar y asistir no tiene costo.</p>
-          </details>
-        </div>
+    <!-- ============ GRACIAS ============ -->
+    <section class="gracias" aria-labelledby="graciasTitulo">
+      <div class="gracias__fondo" aria-hidden="true"><img src="img/fotos/premiacion-08-sm.webp" srcset="img/fotos/premiacion-08-sm.webp 760w, img/fotos/premiacion-08.webp 1280w" sizes="100vw" width="1280" height="692" alt="Foto grupal al cierre de la premiación" loading="lazy" decoding="async"></div>
+      <div class="wrap gracias__inner reveal">
+        <p class="eyebrow">// Gracias</p>
+        <h2 id="graciasTitulo">Gracias por ser parte de la Expo Sistemas 2026</h2>
+        <p>A los dieciséis equipos, al jurado, a las autoridades, a las y los docentes, al Capítulo Estudiantil ACM, a la Comunidad Robótica y a todas las personas que nos visitaron.</p>
+        <a class="btn btn--primary" href="#galeria"><span>Volver a la galería</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
       </div>
     </section>
   </main>
@@ -608,25 +488,36 @@
     <div class="wrap pie__inner">
       <div>
         <div class="logos logos--pie">
-          <img src="img/logo-tecnm.webp" alt="Tecnológico Nacional de México" width="544" height="240">
+          <img src="img/logo-tecnm.webp" alt="Tecnológico Nacional de México" width="544" height="240" loading="lazy">
           <span aria-hidden="true"></span>
-          <img src="img/logo-itcm.webp" alt="Instituto Tecnológico de Ciudad Madero" width="307" height="320">
+          <img src="img/logo-itcm.webp" alt="Instituto Tecnológico de Ciudad Madero" width="307" height="320" loading="lazy">
         </div>
         <p class="pie__logo">EXPO SISTEMAS <b>2026</b></p>
         <p>Feria de Innovación y Proyectos Tecnológicos</p>
         <p class="pie__lema">«De la idea al código, del código a la innovación»</p>
       </div>
       <div>
-        <h3>Organiza</h3>
+        <h3>Organizó</h3>
         <p>Capítulo Estudiantil ACM<br>Departamento de Sistemas y Computación<br>Instituto Tecnológico de Ciudad Madero</p>
       </div>
       <div>
-        <h3>Dudas</h3>
-        <p id="contactoTexto">Escríbenos a <a href="mailto:alejandro.ep@cdmadero.tecnm.mx?subject=Dudas%20Expo%20Sistemas%202026">alejandro.ep@cdmadero.tecnm.mx</a>.</p>
+        <h3>Contacto</h3>
+        <p id="contactoTexto">Escríbenos a <a href="mailto:alejandro.ep@cdmadero.tecnm.mx?subject=Expo%20Sistemas%202026">alejandro.ep@cdmadero.tecnm.mx</a>.</p>
       </div>
     </div>
-    <p class="pie__fin">Ingeniería en Sistemas Computacionales · Ciudad Madero, Tamaulipas · 2026</p>
+    <p class="pie__fin">Ingeniería en Sistemas Computacionales · Ciudad Madero, Tamaulipas · 8 de diciembre de 2026</p>
   </footer>
+
+  <!-- ============ VISOR DE FOTOS ============ -->
+  <dialog class="visor" id="visor" aria-label="Visor de fotos">
+    <figure class="visor__fig">
+      <img id="visorImg" alt="">
+      <figcaption><span id="visorCap"></span><b id="visorNum"></b></figcaption>
+    </figure>
+    <button type="button" class="visor__btn visor__cerrar" id="visorCerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button type="button" class="visor__btn visor__prev" id="visorPrev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" class="visor__btn visor__next" id="visorNext" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </dialog>
 
   <script src="script.js"></script>
 </body>

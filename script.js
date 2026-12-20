@@ -6,24 +6,18 @@
    DATOS EDITABLES
    ------------------------------------------------------------ */
 
-// Enlace del formulario de Google Forms (el "enlace para alumnos" que
-// imprime el script de Apps Script). Mientras esté vacío, los botones de
-// registro muestran "Registro disponible muy pronto".
-const REGISTRO_URL = "https://docs.google.com/forms/d/e/1FAIpQLSd-aXR1J59yGKvjqS3DULU3XkwTsxgL9x-Vsbn6Y-oM1TjRWQ/viewform";
-
-// Correo de contacto para dudas (aparece en el pie como enlace "mailto").
+// Correo de contacto (aparece en el pie como enlace "mailto").
 // Si queda vacío se usa el texto de index.html.
 const CONTACTO = "alejandro.ep@cdmadero.tecnm.mx";
 
-// Fechas (hora del centro de México, UTC-6).
-const CIERRE_REGISTRO = new Date("2026-12-05T00:00:00-06:00"); // fin del viernes 4 de diciembre
-const INICIO_EVENTO = new Date("2026-12-08T09:00:00-06:00");
-const FIN_EVENTO = new Date("2026-12-08T13:30:00-06:00");
+// Segundos que dura cada foto de la portada.
+const SEGUNDOS_POR_FOTO = 6;
 
 /* ------------------------------------------------------------ */
 
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- Navegación ---------- */
 const nav = $("#nav");
@@ -46,96 +40,154 @@ toggle.addEventListener("click", () => {
   if (abierto) nav.classList.add("is-solid");
 });
 $$("a", links).forEach((a) => a.addEventListener("click", cerrarMenu));
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarMenu(); });
 
-/* ---------- Registro ---------- */
-function pintarRegistro() {
-  const ahora = new Date();
-  const cerrado = ahora >= CIERRE_REGISTRO;
-  const hayEnlace = REGISTRO_URL.trim() !== "";
-  const principal = $("[data-principal]");
-  const titulo = $("#registroTitulo");
-  const detalle = $("#registroDetalle");
-  const nota = $("#registroNota");
-
-  $$("[data-registro]").forEach((boton) => {
-    const texto = $("[data-registro-texto]", boton);
-    const esPrincipal = boton === principal;
-
-    if (cerrado) {
-      if (esPrincipal) {
-        boton.classList.add("is-off");
-        boton.removeAttribute("href");
-        boton.setAttribute("aria-disabled", "true");
-      }
-      texto.textContent = "Registro cerrado";
-    } else if (hayEnlace && esPrincipal) {
-      boton.href = REGISTRO_URL;
-      boton.target = "_blank";
-      boton.rel = "noopener";
-    } else if (!hayEnlace) {
-      if (esPrincipal) {
-        boton.classList.add("is-off");
-        boton.removeAttribute("href");
-        boton.setAttribute("aria-disabled", "true");
-        texto.textContent = "Registro disponible muy pronto";
-      }
-    }
-  });
-
-  if (cerrado) {
-    // Tras el cierre ya no tiene sentido invitar a empezar un proyecto.
-    $$('#empieza, [data-empieza], a[href="#empieza"]').forEach((el) => { el.hidden = true; });
-    titulo.textContent = "El registro ya cerró";
-    detalle.innerHTML = "El registro de proyectos cerró el <strong>viernes 4 de diciembre de 2026</strong>. ¡Te esperamos el martes 8 de diciembre para conocer los proyectos!";
-    nota.textContent = "Los proyectos, las salas y los horarios de presentación ya están publicados en la sección Horarios.";
-  } else if (!hayEnlace) {
-    nota.textContent = "Estamos preparando el formulario. Vuelve pronto a esta página.";
-  }
+// Resalta en el menú la sección visible.
+if ("IntersectionObserver" in window) {
+  const enlaces = $$("a[href^='#']", links);
+  const porId = new Map(enlaces.map((a) => [a.getAttribute("href").slice(1), a]));
+  const obsNav = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      if (!e.isIntersecting) return;
+      enlaces.forEach((a) => a.classList.remove("is-here"));
+      const a = porId.get(e.target.id);
+      if (a) a.classList.add("is-here");
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  porId.forEach((_, id) => { const s = document.getElementById(id); if (s) obsNav.observe(s); });
 }
-pintarRegistro();
 
 /* ---------- Contacto ---------- */
 if (CONTACTO.trim() !== "") {
   const correo = CONTACTO.trim();
   const p = $("#contactoTexto");
   const a = document.createElement("a");
-  a.href = "mailto:" + correo + "?subject=" + encodeURIComponent("Dudas Expo Sistemas 2026");
+  a.href = "mailto:" + correo + "?subject=" + encodeURIComponent("Expo Sistemas 2026");
   a.textContent = correo;
   p.replaceChildren("Escríbenos a ", a, ".");
 }
 
-/* ---------- Cuenta regresiva ---------- */
-const cuenta = $("#cuenta");
-const cuentaTitulo = $("#cuentaTitulo");
-const dos = (n) => String(n).padStart(2, "0");
+/* ---------- Portada: fotos que se alternan ---------- */
+(() => {
+  const fotos = $$(".hero__slides img");
+  const puntos = $$(".hero__dots button");
+  if (fotos.length < 2) return;
+  let actual = 0;
+  let reloj = null;
 
-function pintarCuenta() {
-  const ahora = new Date();
-  const falta = INICIO_EVENTO - ahora;
+  const mostrar = (i) => {
+    fotos[actual].classList.remove("is-on");
+    puntos[actual].classList.remove("is-on");
+    actual = (i + fotos.length) % fotos.length;
+    const img = fotos[actual];
+    if (img.loading === "lazy") img.loading = "eager";
+    img.classList.add("is-on");
+    puntos[actual].classList.add("is-on");
+  };
+  const iniciar = () => {
+    if (sinMovimiento) return;
+    clearInterval(reloj);
+    reloj = setInterval(() => mostrar(actual + 1), SEGUNDOS_POR_FOTO * 1000);
+  };
+  puntos.forEach((b, i) => b.addEventListener("click", () => { mostrar(i); iniciar(); }));
+  // Precarga la siguiente foto cuando la página ya cargó.
+  window.addEventListener("load", () => { fotos.forEach((f) => { f.loading = "eager"; }); });
+  document.addEventListener("visibilitychange", () => (document.hidden ? clearInterval(reloj) : iniciar()));
+  iniciar();
+})();
 
-  if (falta <= 0) {
-    $(".cuenta__nums", cuenta).hidden = true;
-    cuentaTitulo.textContent = ahora < FIN_EVENTO
-      ? "¡La expo está ocurriendo ahora!"
-      : "Gracias por ser parte de la Expo Sistemas 2026";
-    return false;
-  }
-  const seg = Math.floor(falta / 1000);
-  $("#cDias").textContent = Math.floor(seg / 86400);
-  $("#cHoras").textContent = dos(Math.floor((seg % 86400) / 3600));
-  $("#cMin").textContent = dos(Math.floor((seg % 3600) / 60));
-  $("#cSeg").textContent = dos(seg % 60);
-  return true;
-}
-if (pintarCuenta()) {
-  const reloj = setInterval(() => { if (!pintarCuenta()) clearInterval(reloj); }, 1000);
-}
+/* ---------- Galería con filtros ---------- */
+const itemsGaleria = $$(".galeria__item");
+const filtros = $$(".filtros button");
 
-/* ---------- Fechas ya pasadas ---------- */
-$$(".linea li[data-fecha]").forEach((li) => {
-  if (new Date() >= new Date(li.dataset.fecha)) li.classList.add("is-past");
+filtros.forEach((b) => {
+  const f = b.dataset.filtro;
+  const n = f === "todas" ? itemsGaleria.length : itemsGaleria.filter((li) => li.dataset.cat === f).length;
+  $("span", b).textContent = n;
+  b.addEventListener("click", () => {
+    filtros.forEach((x) => { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
+    itemsGaleria.forEach((li) => {
+      const ver = f === "todas" || li.dataset.cat === f;
+      li.hidden = !ver;
+      if (ver) { li.style.animation = "none"; void li.offsetWidth; li.style.animation = ""; }
+    });
+  });
 });
+
+/* ---------- Visor de fotos ---------- */
+(() => {
+  const visor = $("#visor");
+  if (!visor || typeof visor.showModal !== "function") return;
+  const img = $("#visorImg");
+  const cap = $("#visorCap");
+  const num = $("#visorNum");
+
+  // Todas las fotos, en el orden de la galería.
+  const todas = itemsGaleria.map((li) => {
+    const b = $(".foto-btn", li);
+    const im = $("img", b);
+    return { nombre: b.dataset.foto, src: b.dataset.grande, texto: im.alt, li };
+  });
+  let lista = todas;
+  let i = 0;
+
+  const precargar = (k) => { const f = lista[(k + lista.length) % lista.length]; if (f) { const p = new Image(); p.src = f.src; } };
+  const pintar = () => {
+    const f = lista[i];
+    img.classList.add("is-cargando");
+    img.onload = () => img.classList.remove("is-cargando");
+    img.src = f.src;
+    img.alt = f.texto;
+    cap.textContent = f.texto;
+    num.textContent = String(i + 1).padStart(2, "0") + " / " + String(lista.length).padStart(2, "0");
+    precargar(i + 1); precargar(i - 1);
+  };
+  const ir = (paso) => { i = (i + paso + lista.length) % lista.length; pintar(); };
+  const abrir = (nombre, desdeGaleria) => {
+    lista = desdeGaleria ? todas.filter((f) => !f.li.hidden) : todas;
+    i = Math.max(0, lista.findIndex((f) => f.nombre === nombre));
+    pintar();
+    visor.showModal();
+    document.body.style.overflow = "hidden";
+  };
+
+  $$(".foto-btn[data-foto]").forEach((b) => {
+    b.addEventListener("click", () => abrir(b.dataset.foto, !!b.closest(".galeria")));
+  });
+  $("#visorPrev").addEventListener("click", () => ir(-1));
+  $("#visorNext").addEventListener("click", () => ir(1));
+  $("#visorCerrar").addEventListener("click", () => visor.close());
+  visor.addEventListener("close", () => { document.body.style.overflow = ""; });
+  visor.addEventListener("click", (e) => { if (e.target === visor || e.target.classList.contains("visor__fig")) visor.close(); });
+  visor.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); ir(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); ir(-1); }
+  });
+
+  // Deslizar con el dedo.
+  let x0 = null;
+  visor.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  visor.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 45) ir(dx < 0 ? 1 : -1);
+    x0 = null;
+  });
+})();
+
+/* ---------- Cifras que cuentan ---------- */
+const contar = (el) => {
+  const meta = Number(el.dataset.cuenta);
+  if (sinMovimiento || !meta) return;
+  const t0 = performance.now();
+  const dur = 1300;
+  const paso = (t) => {
+    const p = Math.min(1, (t - t0) / dur);
+    el.textContent = Math.round(meta * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(paso);
+  };
+  el.textContent = "0";
+  requestAnimationFrame(paso);
+};
 
 /* ---------- Aparición al hacer scroll ---------- */
 const revelables = $$(".reveal");
@@ -144,9 +196,10 @@ if ("IntersectionObserver" in window) {
     entradas.forEach((e) => {
       if (!e.isIntersecting) return;
       const hermanos = $$(".reveal", e.target.parentElement).filter((x) => x.parentElement === e.target.parentElement);
-      const i = Math.max(0, hermanos.indexOf(e.target));
-      e.target.style.transitionDelay = Math.min(i, 5) * 70 + "ms";
+      const k = Math.max(0, hermanos.indexOf(e.target));
+      e.target.style.transitionDelay = Math.min(k, 5) * 70 + "ms";
       e.target.classList.add("is-in");
+      $$("[data-cuenta]", e.target).forEach(contar);
       obs.unobserve(e.target);
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
