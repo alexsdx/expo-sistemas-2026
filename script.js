@@ -120,12 +120,13 @@ filtros.forEach((b) => {
   const img = $("#visorImg");
   const cap = $("#visorCap");
   const num = $("#visorNum");
+  const cred = $("#visorCred");
 
   // Todas las fotos, en el orden de la galería.
   const todas = itemsGaleria.map((li) => {
     const b = $(".foto-btn", li);
     const im = $("img", b);
-    return { nombre: b.dataset.foto, src: b.dataset.grande, texto: im.alt, li };
+    return { nombre: b.dataset.foto, src: b.dataset.grande, texto: im.alt, credito: b.dataset.credito || "", li };
   });
   let lista = todas;
   let i = 0;
@@ -138,6 +139,7 @@ filtros.forEach((b) => {
     img.src = f.src;
     img.alt = f.texto;
     cap.textContent = f.texto;
+    cred.textContent = f.credito ? "Foto: " + f.credito : "";
     num.textContent = String(i + 1).padStart(2, "0") + " / " + String(lista.length).padStart(2, "0");
     precargar(i + 1); precargar(i - 1);
   };

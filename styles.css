@@ -394,18 +394,26 @@ h3, h4 { font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-
   box-shadow: inset 0 0 0 1.5px rgba(255, 216, 35, .5);
   clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
   transition: transform .4s var(--ease), box-shadow .4s ease;
+  display: flex; flex-direction: column;
 }
 .trofeo:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 2px var(--yellow), 0 20px 50px rgba(255, 216, 35, .15); }
 .trofeo::before {
-  content: ""; position: absolute; inset: -40% -40% auto auto; width: 260px; height: 260px; border-radius: 50%;
+  content: ""; position: absolute; inset: 40% -40% auto auto; width: 260px; height: 260px; border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 216, 35, .22), transparent 65%);
 }
-.trofeo__num {
-  position: absolute; right: 18px; top: 6px;
-  font-family: var(--display); font-weight: 900; font-style: italic; font-size: 5.5rem; line-height: 1;
-  color: transparent; -webkit-text-stroke: 1.5px rgba(255, 216, 35, .35);
+.trofeo__foto { margin: -34px -30px 26px; width: calc(100% + 60px); aspect-ratio: 4 / 3.3; }
+.trofeo__foto img { object-position: var(--pos, 50% 40%); }
+.trofeo__foto::before {
+  content: ""; position: absolute; inset: 45% 0 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(transparent, rgba(8, 12, 40, .85));
 }
-.trofeo__ico { position: relative; width: 54px; height: 54px; fill: none; stroke: var(--yellow); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 10px rgba(255, 216, 35, .7)); }
+.trofeo__num {
+  position: absolute; right: 18px; bottom: 6px; z-index: 2;
+  font-family: var(--display); font-weight: 900; font-style: italic; font-size: 4.6rem; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1.5px var(--yellow);
+  filter: drop-shadow(0 0 12px rgba(255, 216, 35, .5));
+}
+.trofeo__ico { position: relative; width: 46px; height: 46px; fill: none; stroke: var(--yellow); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 10px rgba(255, 216, 35, .7)); }
 .trofeo__premio { position: relative; margin-top: 22px; font-family: var(--mono); font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--yellow); }
 .trofeo__desc { position: relative; margin-top: 4px; min-height: 3.3em; color: var(--muted); font-size: .93rem; }
 .trofeo__proy {
@@ -501,6 +509,8 @@ h3, h4 { font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-
 .visor__fig img { max-width: min(1500px, 100%); max-height: calc(100vh - 150px); width: auto; height: auto; object-fit: contain; box-shadow: 0 30px 80px rgba(0, 0, 0, .6); transition: opacity .25s ease; }
 .visor__fig img.is-cargando { opacity: .35; }
 .visor figcaption { display: flex; gap: 18px; align-items: baseline; max-width: 900px; text-align: center; color: #dfe6ff; }
+.visor figcaption small { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; color: var(--muted); white-space: nowrap; }
+.visor figcaption small:empty { display: none; }
 .visor figcaption b { font-family: var(--mono); font-weight: 500; font-size: .78rem; letter-spacing: .1em; color: var(--yellow); white-space: nowrap; }
 .visor__btn {
   position: absolute; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; cursor: pointer;
@@ -636,7 +646,8 @@ h3, h4 { font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-
 #contactoTexto a { overflow-wrap: anywhere; }
 .pie__lema { margin-top: 10px; font-style: italic; color: #cfd9f7 !important; }
 .pie h3 { font-family: var(--mono); font-weight: 500; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px; }
-.pie__fin { margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(86, 140, 255, .14); text-align: center; font-family: var(--mono); font-size: .72rem !important; letter-spacing: .08em; }
+.pie__cred { margin-top: 36px; font-size: .84rem !important; }
+.pie__fin { margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(86, 140, 255, .14); text-align: center; font-family: var(--mono); font-size: .72rem !important; letter-spacing: .08em; }
 @media (max-width: 760px) { .pie__inner { grid-template-columns: 1fr; gap: 26px; } }
 
 /* ---------------- Movimiento reducido ---------------- */
