@@ -10,9 +10,6 @@
 // Si queda vacío se usa el texto de index.html.
 const CONTACTO = "alejandro.ep@cdmadero.tecnm.mx";
 
-// Segundos que dura cada foto de la portada.
-const SEGUNDOS_POR_FOTO = 6;
-
 /* ------------------------------------------------------------ */
 
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
@@ -66,33 +63,83 @@ if (CONTACTO.trim() !== "") {
   p.replaceChildren("Escríbenos a ", a, ".");
 }
 
-/* ---------- Portada: fotos que se alternan ---------- */
+/* ---------- Portada: video de fondo ---------- */
+// La foto queda debajo: se ve mientras carga, si el video falla, con
+// "reducir movimiento" o con ahorro de datos.
 (() => {
-  const fotos = $$(".hero__slides img");
-  const puntos = $$(".hero__dots button");
-  if (fotos.length < 2) return;
-  let actual = 0;
-  let reloj = null;
+  const v = $("#portadaVideo");
+  const boton = $("#portadaPausa");
+  if (!v || !boton) return;
+  const vertical = window.matchMedia("(max-aspect-ratio: 4/5)");
+  const ahorro = !!(navigator.connection && navigator.connection.saveData);
+  let quiere = !sinMovimiento && !ahorro;
+  let visible = true;
 
-  const mostrar = (i) => {
-    fotos[actual].classList.remove("is-on");
-    puntos[actual].classList.remove("is-on");
-    actual = (i + fotos.length) % fotos.length;
-    const img = fotos[actual];
-    if (img.loading === "lazy") img.loading = "eager";
-    img.classList.add("is-on");
-    puntos[actual].classList.add("is-on");
+  const pintar = () => {
+    boton.classList.toggle("is-pausado", !quiere);
+    boton.setAttribute("aria-label", quiere ? "Pausar el video de fondo" : "Reproducir el video de fondo");
   };
-  const iniciar = () => {
-    if (sinMovimiento) return;
-    clearInterval(reloj);
-    reloj = setInterval(() => mostrar(actual + 1), SEGUNDOS_POR_FOTO * 1000);
+  const aplicar = () => {
+    if (!quiere || !visible || document.hidden) { v.pause(); return; }
+    const src = vertical.matches ? v.dataset.v : v.dataset.h;
+    if (v.getAttribute("src") !== src) { v.classList.remove("is-on"); v.src = src; }
+    v.muted = true;
+    const p = v.play();
+    // El navegador bloqueó la reproducción automática (p. ej. ahorro de batería).
+    if (p) p.catch((e) => { if (e.name === "NotAllowedError") { quiere = false; pintar(); } });
   };
-  puntos.forEach((b, i) => b.addEventListener("click", () => { mostrar(i); iniciar(); }));
-  // Precarga la siguiente foto cuando la página ya cargó.
-  window.addEventListener("load", () => { fotos.forEach((f) => { f.loading = "eager"; }); });
-  document.addEventListener("visibilitychange", () => (document.hidden ? clearInterval(reloj) : iniciar()));
-  iniciar();
+
+  v.addEventListener("playing", () => v.classList.add("is-on"));
+  v.addEventListener("error", () => { v.classList.remove("is-on"); boton.hidden = true; });
+  boton.addEventListener("click", () => { quiere = !quiere; pintar(); aplicar(); });
+  vertical.addEventListener("change", aplicar);
+  document.addEventListener("visibilitychange", aplicar);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((en) => { visible = en[en.length - 1].isIntersecting; aplicar(); }).observe($(".hero"));
+  }
+  boton.hidden = false;
+  pintar();
+  aplicar();
+})();
+
+/* ---------- Videos con capítulos ---------- */
+(() => {
+  const videos = $$(".video video");
+
+  const reproducir = (v, t) => {
+    v.closest(".video").classList.add("is-activo");
+    if (t !== undefined) {
+      if (v.readyState >= 1) v.currentTime = t;
+      else v.addEventListener("loadedmetadata", () => { v.currentTime = t; }, { once: true });
+    }
+    const p = v.play();
+    if (p) p.catch(() => {}); // Si el navegador lo impide, quedan los controles.
+  };
+
+  $$("[data-video]").forEach((b) => b.addEventListener("click", () => {
+    const v = document.getElementById(b.dataset.video);
+    reproducir(v, b.dataset.t === undefined ? undefined : Number(b.dataset.t));
+    const r = v.getBoundingClientRect();
+    if (r.top < 64 || r.bottom > window.innerHeight) {
+      v.closest(".video").scrollIntoView({ behavior: sinMovimiento ? "auto" : "smooth", block: "start" });
+    }
+    v.focus({ preventScroll: true });
+  }));
+
+  videos.forEach((v) => {
+    const caps = $$(".caps button", v.closest(".video"));
+    v.addEventListener("play", () => {
+      v.closest(".video").classList.add("is-activo");
+      videos.forEach((x) => { if (x !== v) x.pause(); });
+    });
+    v.addEventListener("timeupdate", () => {
+      const actual = caps.filter((c) => Number(c.dataset.t) <= v.currentTime + 0.3).pop();
+      caps.forEach((c) => {
+        c.classList.toggle("is-on", c === actual);
+        if (c === actual) c.setAttribute("aria-current", "true"); else c.removeAttribute("aria-current");
+      });
+    });
+  });
 })();
 
 /* ---------- Galería con filtros ---------- */

@@ -40,6 +40,7 @@
         <a href="#resumen">Resumen</a>
         <a href="#ganadores">Ganadores</a>
         <a href="#momentos">Momentos</a>
+        <a href="#videos">Videos</a>
         <a href="#proyectos">Proyectos</a>
         <a href="#convocatoria">Convocatoria</a>
         <a class="nav__cta" href="#galeria">Galería</a>
@@ -51,12 +52,9 @@
 
     <!-- ============ PORTADA ============ -->
     <section class="hero" id="inicio" aria-label="Portada">
-      <div class="hero__slides" aria-hidden="true">
-        <img class="is-on" src="img/fotos/inauguracion-01.webp" alt="" fetchpriority="high" decoding="async" data-cap="Corte de listón inaugural">
-        <img src="img/fotos/stands-12.webp" alt="" loading="lazy" decoding="async" data-cap="Los stands, vistos desde el segundo piso">
-        <img src="img/fotos/inauguracion-02.webp" alt="" loading="lazy" decoding="async" data-cap="Inauguración">
-        <img src="img/fotos/presentaciones-02.webp" alt="" loading="lazy" decoding="async" data-cap="Presentaciones ante el jurado">
-        <img src="img/fotos/premiacion-08.webp" alt="" loading="lazy" decoding="async" data-cap="Foto grupal de la premiación">
+      <div class="hero__fondo" aria-hidden="true">
+        <img src="img/fotos/inauguracion-01.webp" alt="" fetchpriority="high" decoding="async">
+        <video id="portadaVideo" muted loop playsinline preload="none" tabindex="-1" data-h="video/portada-h.mp4" data-v="video/portada-v.mp4"></video>
       </div>
       <div class="hero__veil" aria-hidden="true"></div>
       <div class="hero__scan" aria-hidden="true"></div>
@@ -89,13 +87,10 @@
 
       <div class="hero__pie wrap load" style="--d:6">
         <p class="hero__inst">Ingeniería en Sistemas Computacionales · Instituto Tecnológico de Ciudad Madero</p>
-        <div class="hero__dots" role="group" aria-label="Fotos de la portada">
-          <button type="button" class="is-on" aria-label="Foto 1"></button>
-          <button type="button" aria-label="Foto 2"></button>
-          <button type="button" aria-label="Foto 3"></button>
-          <button type="button" aria-label="Foto 4"></button>
-          <button type="button" aria-label="Foto 5"></button>
-        </div>
+        <button type="button" class="hero__pausa" id="portadaPausa" aria-label="Pausar el video de fondo" hidden>
+          <svg class="ico-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+          <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button>
       </div>
       <a class="hero__bajar" href="#resumen" aria-label="Bajar al resumen"><span></span></a>
     </section>
@@ -262,6 +257,59 @@
       </div>
     </section>
 
+    <!-- ============ VIDEOS ============ -->
+    <section class="sec" id="videos">
+      <div class="wrap">
+        <header class="sec__head reveal">
+          <p class="eyebrow">// Videos</p>
+          <h2>La Expo en video</h2>
+          <p>Entrevistas y recorrido por Karla Michelle Sánchez Grajales. Elige un capítulo para ir directo a cada entrevista.</p>
+        </header>
+
+        <div class="videos">
+          <article class="video reveal" aria-labelledby="expo-resumenTitulo">
+            <div class="video__marco">
+              <video id="expo-resumen" src="video/expo-resumen.mp4" poster="video/expo-resumen.webp" width="720" height="1280" preload="none" controls playsinline aria-labelledby="expo-resumenTitulo"></video>
+              <button type="button" class="video__play" data-video="expo-resumen" aria-label="Reproducir: Así se vivió la Expo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+            </div>
+            <div class="video__texto">
+              <p class="video__dur">Duración 2:47</p>
+              <h3 id="expo-resumenTitulo">Así se vivió la Expo</h3>
+              <p>La inauguración, las presentaciones y entrevistas con tres equipos y dos docentes.</p>
+              <ol class="caps" aria-label="Capítulos">
+                <li><button type="button" data-video="expo-resumen" data-t="0"><time>0:00</time><span><b>La Expo en resumen</b>Inauguración, presentaciones y robótica</span></button></li>
+                <li><button type="button" data-video="expo-resumen" data-t="39"><time>0:39</time><span><b>SafeRoute</b>Entrevista con Aylin</span></button></li>
+                <li><button type="button" data-video="expo-resumen" data-t="59"><time>0:59</time><span><b>ModuLab</b>Entrevista con Carlos Alberto y Gustavo Adolfo</span></button></li>
+                <li><button type="button" data-video="expo-resumen" data-t="85"><time>1:25</time><span><b>LógiVenn Lab</b>Entrevista con Valeria y Daniel</span></button></li>
+                <li><button type="button" data-video="expo-resumen" data-t="115"><time>1:55</time><span><b>Fausto Balderas</b>Jefe de carrera de Ingeniería en Sistemas</span></button></li>
+                <li><button type="button" data-video="expo-resumen" data-t="135"><time>2:15</time><span><b>Alejandro Padilla</b>Docente de Ingeniería en Sistemas</span></button></li>
+                <li><button type="button" data-video="expo-resumen" data-t="155"><time>2:35</time><span><b>Cierre</b>Clausura y premiación</span></button></li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="video reveal" aria-labelledby="expo-roboticaTitulo">
+            <div class="video__marco">
+              <video id="expo-robotica" src="video/expo-robotica.mp4" poster="video/expo-robotica.webp" width="720" height="1280" preload="none" controls playsinline aria-labelledby="expo-roboticaTitulo"></video>
+              <button type="button" class="video__play" data-video="expo-robotica" aria-label="Reproducir: La Comunidad Robótica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+            </div>
+            <div class="video__texto">
+              <p class="video__dur">Duración 1:46</p>
+              <h3 id="expo-roboticaTitulo">La Comunidad Robótica</h3>
+              <p>Quiénes forman la comunidad, qué robots construyen y cómo unirse.</p>
+              <ol class="caps" aria-label="Capítulos">
+                <li><button type="button" data-video="expo-robotica" data-t="0"><time>0:00</time><span><b>El taller de robótica</b>Los proyectos del semestre</span></button></li>
+                <li><button type="button" data-video="expo-robotica" data-t="20.8"><time>0:20</time><span><b>Nera</b>América presenta su robot insecto</span></button></li>
+                <li><button type="button" data-video="expo-robotica" data-t="52.2"><time>0:52</time><span><b>S.I.R.A.H.</b>Luis presenta su asistente</span></button></li>
+                <li><button type="button" data-video="expo-robotica" data-t="67.6"><time>1:07</time><span><b>G.E.N.E.S.I.S.</b>Paco presenta su aerogenerador</span></button></li>
+                <li><button type="button" data-video="expo-robotica" data-t="80.6"><time>1:20</time><span><b>Competencias e invitación</b>Cómo formar parte de la comunidad</span></button></li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ GALERÍA ============ -->
     <section class="sec sec--alt" id="galeria">
       <div class="wrap">
@@ -351,14 +399,14 @@
             <h3 class="sala__titulo" id="salaA">Sala A</h3>
             <ol class="turnos">
               <li><time>10:00</time><div><b>Prototipo Grúa STS <em class="sello">El más innovador</em></b><span>Desarrollo de software · Stand 1</span></div></li>
-              <li><time>10:17</time><div><b>ModuLab</b><span>Inteligencia artificial · Stand 4</span></div></li>
-              <li><time>10:34</time><div><b>G.E.N.E.S.I.S.</b><span>Robótica e IoT · Stand 8</span></div></li>
+              <li><time>10:17</time><div><b>ModuLab</b><span>Inteligencia artificial · Stand 4</span><button type="button" class="ver-video" data-video="expo-resumen" data-t="59" aria-label="Ver entrevista de ModuLab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver entrevista</button></div></li>
+              <li><time>10:34</time><div><b>G.E.N.E.S.I.S.</b><span>Robótica e IoT · Stand 8</span><button type="button" class="ver-video" data-video="expo-robotica" data-t="67.6" aria-label="Ver entrevista de G.E.N.E.S.I.S."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver entrevista</button></div></li>
               <li><time>10:51</time><div><b>GachaList</b><span>Innovación tecnológica · Stand 10</span></div></li>
               <li class="turnos__pausa"><time>11:08</time><div><b>Descanso</b><span>Hasta las 11:18</span></div></li>
               <li><time>11:18</time><div><b>PiraCalc <em class="sello">Excelencia técnica</em></b><span>Desarrollo de software · Stand 5</span></div></li>
               <li><time>11:35</time><div><b>Primo Técnico</b><span>Inteligencia artificial · Stand 12</span></div></li>
               <li class="turnos__pausa"><time>11:52</time><div><b>Descanso</b><span>Hasta las 12:02</span></div></li>
-              <li><time>12:02</time><div><b>LógiVenn Lab</b><span>Desarrollo de software · Stand 14</span></div></li>
+              <li><time>12:02</time><div><b>LógiVenn Lab</b><span>Desarrollo de software · Stand 14</span><button type="button" class="ver-video" data-video="expo-resumen" data-t="85" aria-label="Ver entrevista de LógiVenn Lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver entrevista</button></div></li>
               <li><time>12:19</time><div><b>Rompetuercas</b><span>Robótica e IoT · Stand 16</span></div></li>
             </ol>
           </section>
@@ -367,14 +415,14 @@
             <h3 class="sala__titulo" id="salaB">Sala B</h3>
             <ol class="turnos">
               <li><time>10:00</time><div><b>Socio Digital</b><span>Inteligencia artificial · Stand 2</span></div></li>
-              <li><time>10:17</time><div><b>Nera</b><span>Robótica e IoT · Stand 3</span></div></li>
-              <li><time>10:34</time><div><b>SafeRoute <em class="sello">Impacto social</em></b><span>Desarrollo de software · Stand 7</span></div></li>
+              <li><time>10:17</time><div><b>Nera</b><span>Robótica e IoT · Stand 3</span><button type="button" class="ver-video" data-video="expo-robotica" data-t="20.8" aria-label="Ver entrevista de Nera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver entrevista</button></div></li>
+              <li><time>10:34</time><div><b>SafeRoute <em class="sello">Impacto social</em></b><span>Desarrollo de software · Stand 7</span><button type="button" class="ver-video" data-video="expo-resumen" data-t="39" aria-label="Ver entrevista de SafeRoute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver entrevista</button></div></li>
               <li><time>10:51</time><div><b>Gaolda IDE</b><span>Inteligencia artificial · Stand 9</span></div></li>
               <li class="turnos__pausa"><time>11:08</time><div><b>Descanso</b><span>Hasta las 11:18</span></div></li>
               <li><time>11:18</time><div><b>QuincenaClara</b><span>Innovación tecnológica · Stand 6</span></div></li>
               <li><time>11:35</time><div><b>Croquis 3D</b><span>Desarrollo de software · Stand 11</span></div></li>
               <li class="turnos__pausa"><time>11:52</time><div><b>Descanso</b><span>Hasta las 12:02</span></div></li>
-              <li><time>12:02</time><div><b>S.I.R.A.H.</b><span>Robótica e IoT · Stand 13</span></div></li>
+              <li><time>12:02</time><div><b>S.I.R.A.H.</b><span>Robótica e IoT · Stand 13</span><button type="button" class="ver-video" data-video="expo-robotica" data-t="52.2" aria-label="Ver entrevista de S.I.R.A.H."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver entrevista</button></div></li>
               <li><time>12:19</time><div><b>Mi Pequeño Agente</b><span>Inteligencia artificial · Stand 15</span></div></li>
             </ol>
           </section>
@@ -519,7 +567,7 @@
         <p id="contactoTexto">Escríbenos a <a href="mailto:alejandro.ep@cdmadero.tecnm.mx?subject=Expo%20Sistemas%202026">alejandro.ep@cdmadero.tecnm.mx</a>.</p>
       </div>
     </div>
-    <p class="pie__cred">Fotografías: página de Facebook de Juan Dionisio Cruz Guerrero y comunidad de la Expo Sistemas 2026.</p>
+    <p class="pie__cred">Fotografías: página de Facebook de Juan Dionisio Cruz Guerrero y comunidad de la Expo Sistemas 2026. Videos: Karla Michelle Sánchez Grajales.</p>
     <p class="pie__fin">Ingeniería en Sistemas Computacionales · Ciudad Madero, Tamaulipas · 8 de diciembre de 2026</p>
   </footer>
 
